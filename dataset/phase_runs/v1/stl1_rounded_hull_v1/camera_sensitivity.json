@@ -1,0 +1,152 @@
+{
+  "scope": "camera-only sensitivity diagnostic on unchanged meshes",
+  "frozen_benchmark_sha256": "bfc562128369e7d1acea20578fb2b961da18352ffa621f27a1e6e3dcbc2ce754",
+  "azimuth": 60,
+  "elevation": 40,
+  "roll_grid_deg": [
+    -16,
+    -12,
+    -8,
+    -4,
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "train_only_mean_iou_by_roll": {
+    "-16": 0.6191305800057605,
+    "-12": 0.6587558372422877,
+    "-8": 0.690281216016607,
+    "-4": 0.6978406419319775,
+    "0": 0.6789904142907166,
+    "4": 0.6707657115173766,
+    "8": 0.6270084892997256,
+    "12": 0.5693218565343144,
+    "16": 0.5262904991465619
+  },
+  "selected_roll_deg": -4,
+  "validation_mean_iou": {
+    "original": 0.6632669999999999,
+    "shared_roll": 0.690057
+  },
+  "validation": [
+    {
+      "object_id": "ring_004",
+      "original": {
+        "silhouette_iou": 0.654518,
+        "boundary_f1_2px": 0.203456,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.82218
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.666667
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "shared_roll": {
+        "silhouette_iou": 0.687281,
+        "boundary_f1_2px": 0.229442,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.875929
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "object_id": "ring_012",
+      "original": {
+        "silhouette_iou": 0.651284,
+        "boundary_f1_2px": 0.23198,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5340,
+            "projected_empty_fraction": 0.855431
+          }
+        ]
+      },
+      "shared_roll": {
+        "silhouette_iou": 0.677173,
+        "boundary_f1_2px": 0.224721,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5340,
+            "projected_empty_fraction": 0.895693
+          }
+        ]
+      }
+    },
+    {
+      "object_id": "ring_020",
+      "original": {
+        "silhouette_iou": 0.683999,
+        "boundary_f1_2px": 0.176737,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4064,
+            "projected_empty_fraction": 0.908465
+          },
+          {
+            "target_area_px": 25,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "shared_roll": {
+        "silhouette_iou": 0.705717,
+        "boundary_f1_2px": 0.230403,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4064,
+            "projected_empty_fraction": 0.930856
+          },
+          {
+            "target_area_px": 25,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}
