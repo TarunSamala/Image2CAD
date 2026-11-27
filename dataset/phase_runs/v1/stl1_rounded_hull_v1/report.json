@@ -1,0 +1,2978 @@
+{
+  "method": "smooth intersection of front, top and selected side signed distance fields",
+  "frozen_benchmark_sha256": "bfc562128369e7d1acea20578fb2b961da18352ffa621f27a1e6e3dcbc2ce754",
+  "camera": {
+    "azimuth": 60,
+    "elevation": 40
+  },
+  "settings": {
+    "radii_voxels": [
+      1.0,
+      2.0,
+      4.0,
+      6.0
+    ],
+    "max_input_iou_loss": 0.01,
+    "min_validation_mean_iou_gain": 0.02,
+    "max_validation_ring_iou_loss": 0.005
+  },
+  "selected_radius_voxels": 1.0,
+  "train": {
+    "1.0": {
+      "objects": 18,
+      "eligible_objects": 2,
+      "baseline_mean_iou": 0.678990388888889,
+      "candidate_mean_iou": 0.6684938333333333,
+      "mean_iou_delta": -0.010496555555555558,
+      "worst_iou_delta": -0.030217999999999967,
+      "mean_boundary_f1_delta": 0.0069463888888888865
+    },
+    "2.0": {
+      "objects": 18,
+      "eligible_objects": 0,
+      "baseline_mean_iou": 0.678990388888889,
+      "candidate_mean_iou": 0.6324977777777778,
+      "mean_iou_delta": -0.04649261111111112,
+      "worst_iou_delta": -0.08935799999999994,
+      "mean_boundary_f1_delta": 0.006208277777777775
+    },
+    "4.0": {
+      "objects": 18,
+      "eligible_objects": 0,
+      "baseline_mean_iou": 0.678990388888889,
+      "candidate_mean_iou": 0.5103612777777777,
+      "mean_iou_delta": -0.16862911111111112,
+      "worst_iou_delta": -0.369863,
+      "mean_boundary_f1_delta": -0.002414333333333331
+    },
+    "6.0": {
+      "objects": 18,
+      "eligible_objects": 0,
+      "baseline_mean_iou": 0.678990388888889,
+      "candidate_mean_iou": 0.44803455555555555,
+      "mean_iou_delta": -0.23095583333333336,
+      "worst_iou_delta": -0.413766,
+      "mean_boundary_f1_delta": -0.11083627777777777
+    }
+  },
+  "validation": {
+    "objects": 3,
+    "eligible_objects": 0,
+    "baseline_mean_iou": 0.6632669999999999,
+    "candidate_mean_iou": 0.6534893333333334,
+    "mean_iou_delta": -0.009777666666666684,
+    "worst_iou_delta": -0.017093000000000025,
+    "mean_boundary_f1_delta": -0.0023963333333333245
+  },
+  "decision": "retain_frozen_hull",
+  "limits": [
+    "Approximate camera and display scale.",
+    "This geometry trial only removes material.",
+    "Paired OBJ and test-ring images were not used."
+  ],
+  "objects": [
+    {
+      "object_id": "ring_001",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.67727,
+        "boundary_f1_2px": 0.214628,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 3783,
+            "projected_empty_fraction": 0.83373
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.2
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3653,
+          "input_iou_delta": {
+            "front": -0.003841,
+            "top": -0.003502,
+            "lsv": -0.013044,
+            "rsv": -0.005562
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.671188,
+            "boundary_f1_2px": 0.236607,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3783,
+                "projected_empty_fraction": 0.869151
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.65
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 15219,
+          "input_iou_delta": {
+            "front": -0.028242,
+            "top": -0.071779,
+            "lsv": -0.073911,
+            "rsv": -0.038561
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.650862,
+            "boundary_f1_2px": 0.188982,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3783,
+                "projected_empty_fraction": 0.911975
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 45982,
+          "input_iou_delta": {
+            "front": -0.17849,
+            "top": -0.339286,
+            "lsv": -0.284153,
+            "rsv": -0.22923
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.569604,
+            "boundary_f1_2px": 0.224369,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3783,
+                "projected_empty_fraction": 0.996828
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 71190,
+          "input_iou_delta": {
+            "front": -0.39155,
+            "top": -0.542718,
+            "lsv": -0.481179,
+            "rsv": -0.428846
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.55807,
+            "boundary_f1_2px": 0.100237,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3783,
+                "projected_empty_fraction": 0.983347
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_002",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.621949,
+        "boundary_f1_2px": 0.210931,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 7825,
+            "projected_empty_fraction": 0.842045
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 2649,
+          "input_iou_delta": {
+            "front": -0.024263,
+            "top": -0.013796,
+            "lsv": -0.042049,
+            "rsv": -0.039973
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.591731,
+            "boundary_f1_2px": 0.226406,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7825,
+                "projected_empty_fraction": 0.863387
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 10030,
+          "input_iou_delta": {
+            "front": -0.110225,
+            "top": -0.12607,
+            "lsv": -0.172838,
+            "rsv": -0.143246
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.532591,
+            "boundary_f1_2px": 0.22808,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7825,
+                "projected_empty_fraction": 0.921534
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 25445,
+          "input_iou_delta": {
+            "front": -0.333102,
+            "top": -0.4196,
+            "lsv": -0.411759,
+            "rsv": -0.365068
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.436883,
+            "boundary_f1_2px": 0.239964,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7825,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 36615,
+          "input_iou_delta": {
+            "front": -0.5026,
+            "top": -0.615604,
+            "lsv": -0.561299,
+            "rsv": -0.517538
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.343783,
+            "boundary_f1_2px": 0.084857,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7825,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_003",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.693756,
+        "boundary_f1_2px": 0.15881,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4789,
+            "projected_empty_fraction": 0.910629
+          },
+          {
+            "target_area_px": 667,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 277,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 16,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4392,
+          "input_iou_delta": {
+            "front": -0.01164,
+            "top": -0.009534,
+            "lsv": -0.024579,
+            "rsv": 0.012472
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.669947,
+            "boundary_f1_2px": 0.13145,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4789,
+                "projected_empty_fraction": 0.924828
+              },
+              {
+                "target_area_px": 667,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 277,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 20470,
+          "input_iou_delta": {
+            "front": -0.040211,
+            "top": -0.089842,
+            "lsv": -0.12366,
+            "rsv": -0.028804
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.612247,
+            "boundary_f1_2px": 0.158924,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4789,
+                "projected_empty_fraction": 0.959908
+              },
+              {
+                "target_area_px": 667,
+                "projected_empty_fraction": 0.094453
+              },
+              {
+                "target_area_px": 277,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 59569,
+          "input_iou_delta": {
+            "front": -0.266032,
+            "top": -0.526953,
+            "lsv": -0.469857,
+            "rsv": -0.389981
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.475184,
+            "boundary_f1_2px": 0.153559,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4789,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 667,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 277,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 86588,
+          "input_iou_delta": {
+            "front": -0.564868,
+            "top": -0.692703,
+            "lsv": -0.649482,
+            "rsv": -0.580705
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.353119,
+            "boundary_f1_2px": 0.101349,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4789,
+                "projected_empty_fraction": 0.482355
+              },
+              {
+                "target_area_px": 667,
+                "projected_empty_fraction": 0.125937
+              },
+              {
+                "target_area_px": 277,
+                "projected_empty_fraction": 0.99278
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_005",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.68969,
+        "boundary_f1_2px": 0.238432,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 6001,
+            "projected_empty_fraction": 0.776871
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3316,
+          "input_iou_delta": {
+            "front": -0.005013,
+            "top": -0.013791,
+            "lsv": -0.012457,
+            "rsv": 0.000176
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.6893,
+            "boundary_f1_2px": 0.300121,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6001,
+                "projected_empty_fraction": 0.827529
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 13602,
+          "input_iou_delta": {
+            "front": -0.02533,
+            "top": -0.089472,
+            "lsv": -0.11361,
+            "rsv": -0.057936
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.649435,
+            "boundary_f1_2px": 0.288561,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6001,
+                "projected_empty_fraction": 0.896517
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 38687,
+          "input_iou_delta": {
+            "front": -0.157256,
+            "top": -0.415069,
+            "lsv": -0.405061,
+            "rsv": -0.328818
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.526907,
+            "boundary_f1_2px": 0.235085,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6001,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 59212,
+          "input_iou_delta": {
+            "front": -0.327968,
+            "top": -0.565758,
+            "lsv": -0.573596,
+            "rsv": -0.505787
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.480144,
+            "boundary_f1_2px": 0.081501,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6001,
+                "projected_empty_fraction": 0.818364
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_006",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.698231,
+        "boundary_f1_2px": 0.26382,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5111,
+            "projected_empty_fraction": 0.781452
+          },
+          {
+            "target_area_px": 326,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 43,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 38,
+            "projected_empty_fraction": 0.052632
+          },
+          {
+            "target_area_px": 35,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 28,
+            "projected_empty_fraction": 0.142857
+          },
+          {
+            "target_area_px": 16,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4246,
+          "input_iou_delta": {
+            "front": -0.002526,
+            "top": -0.014947,
+            "lsv": -0.01884,
+            "rsv": 0.010466
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.698208,
+            "boundary_f1_2px": 0.311474,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5111,
+                "projected_empty_fraction": 0.824301
+              },
+              {
+                "target_area_px": 326,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 43,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 38,
+                "projected_empty_fraction": 0.131579
+              },
+              {
+                "target_area_px": 35,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 28,
+                "projected_empty_fraction": 0.392857
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 17318,
+          "input_iou_delta": {
+            "front": -0.043698,
+            "top": -0.069039,
+            "lsv": -0.105723,
+            "rsv": -0.001002
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.689789,
+            "boundary_f1_2px": 0.395601,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5111,
+                "projected_empty_fraction": 0.91802
+              },
+              {
+                "target_area_px": 326,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 43,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 38,
+                "projected_empty_fraction": 0.763158
+              },
+              {
+                "target_area_px": 35,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 28,
+                "projected_empty_fraction": 0.785714
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 52117,
+          "input_iou_delta": {
+            "front": -0.214701,
+            "top": -0.408541,
+            "lsv": -0.388608,
+            "rsv": -0.264285
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.528957,
+            "boundary_f1_2px": 0.214763,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5111,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 326,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 43,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 38,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 35,
+                "projected_empty_fraction": 0.8
+              },
+              {
+                "target_area_px": 28,
+                "projected_empty_fraction": 0.321429
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 80588,
+          "input_iou_delta": {
+            "front": -0.485224,
+            "top": -0.628826,
+            "lsv": -0.596879,
+            "rsv": -0.490479
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.553489,
+            "boundary_f1_2px": 0.1037,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5111,
+                "projected_empty_fraction": 0.965564
+              },
+              {
+                "target_area_px": 326,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 43,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 38,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 35,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 28,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 16,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_008",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.727489,
+        "boundary_f1_2px": 0.183427,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 2792,
+            "projected_empty_fraction": 0.744628
+          },
+          {
+            "target_area_px": 23,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 22,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3475,
+          "input_iou_delta": {
+            "front": -0.003946,
+            "top": -0.004612,
+            "lsv": -0.005697,
+            "rsv": -0.009887
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": true,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.730059,
+            "boundary_f1_2px": 0.242507,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2792,
+                "projected_empty_fraction": 0.808739
+              },
+              {
+                "target_area_px": 23,
+                "projected_empty_fraction": 0.217391
+              },
+              {
+                "target_area_px": 22,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 13352,
+          "input_iou_delta": {
+            "front": -0.029794,
+            "top": -0.023332,
+            "lsv": -0.024374,
+            "rsv": -0.046633
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.727384,
+            "boundary_f1_2px": 0.27846,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2792,
+                "projected_empty_fraction": 0.909026
+              },
+              {
+                "target_area_px": 23,
+                "projected_empty_fraction": 0.913043
+              },
+              {
+                "target_area_px": 22,
+                "projected_empty_fraction": 0.318182
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 45015,
+          "input_iou_delta": {
+            "front": -0.143449,
+            "top": -0.141888,
+            "lsv": -0.164576,
+            "rsv": -0.220742
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.68398,
+            "boundary_f1_2px": 0.217326,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2792,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 23,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 22,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 76343,
+          "input_iou_delta": {
+            "front": -0.270718,
+            "top": -0.362724,
+            "lsv": -0.380959,
+            "rsv": -0.427843
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.559354,
+            "boundary_f1_2px": 0.238294,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2792,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 23,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 22,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_009",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.696244,
+        "boundary_f1_2px": 0.25414,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 6517,
+            "projected_empty_fraction": 0.722111
+          },
+          {
+            "target_area_px": 209,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3266,
+          "input_iou_delta": {
+            "front": -0.015087,
+            "top": -0.006147,
+            "lsv": -0.027007,
+            "rsv": 0.00144
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.686515,
+            "boundary_f1_2px": 0.25505,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6517,
+                "projected_empty_fraction": 0.759245
+              },
+              {
+                "target_area_px": 209,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 13770,
+          "input_iou_delta": {
+            "front": -0.071411,
+            "top": -0.039186,
+            "lsv": -0.107027,
+            "rsv": -0.039595
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.64033,
+            "boundary_f1_2px": 0.216561,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6517,
+                "projected_empty_fraction": 0.804358
+              },
+              {
+                "target_area_px": 209,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 41262,
+          "input_iou_delta": {
+            "front": -0.228313,
+            "top": -0.363427,
+            "lsv": -0.382306,
+            "rsv": -0.291962
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.507376,
+            "boundary_f1_2px": 0.188914,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6517,
+                "projected_empty_fraction": 0.977137
+              },
+              {
+                "target_area_px": 209,
+                "projected_empty_fraction": 0.478469
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 60848,
+          "input_iou_delta": {
+            "front": -0.438522,
+            "top": -0.653093,
+            "lsv": -0.604394,
+            "rsv": -0.515285
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.405989,
+            "boundary_f1_2px": 0.159897,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 6517,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 209,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_010",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.693899,
+        "boundary_f1_2px": 0.124733,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4831,
+            "projected_empty_fraction": 0.892155
+          },
+          {
+            "target_area_px": 336,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3346,
+          "input_iou_delta": {
+            "front": -0.011066,
+            "top": -0.005191,
+            "lsv": -0.018235,
+            "rsv": -0.009606
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.668593,
+            "boundary_f1_2px": 0.123776,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4831,
+                "projected_empty_fraction": 0.905817
+              },
+              {
+                "target_area_px": 336,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 14137,
+          "input_iou_delta": {
+            "front": -0.041498,
+            "top": -0.037449,
+            "lsv": -0.092073,
+            "rsv": -0.056765
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.627539,
+            "boundary_f1_2px": 0.153981,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4831,
+                "projected_empty_fraction": 0.936866
+              },
+              {
+                "target_area_px": 336,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 42927,
+          "input_iou_delta": {
+            "front": -0.195999,
+            "top": -0.359288,
+            "lsv": -0.34693,
+            "rsv": -0.328697
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.526429,
+            "boundary_f1_2px": 0.189619,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4831,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 336,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 63795,
+          "input_iou_delta": {
+            "front": -0.336241,
+            "top": -0.555802,
+            "lsv": -0.507788,
+            "rsv": -0.491701
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.390889,
+            "boundary_f1_2px": 0.047534,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4831,
+                "projected_empty_fraction": 0.536949
+              },
+              {
+                "target_area_px": 336,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_011",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.649166,
+        "boundary_f1_2px": 0.212067,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5317,
+            "projected_empty_fraction": 0.856874
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3567,
+          "input_iou_delta": {
+            "front": -0.011052,
+            "top": -0.009019,
+            "lsv": -0.005411,
+            "rsv": -0.006294
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.634684,
+            "boundary_f1_2px": 0.151327,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5317,
+                "projected_empty_fraction": 0.878503
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 13769,
+          "input_iou_delta": {
+            "front": -0.049505,
+            "top": -0.059,
+            "lsv": -0.087128,
+            "rsv": -0.071556
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.585375,
+            "boundary_f1_2px": 0.136393,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5317,
+                "projected_empty_fraction": 0.905586
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 38539,
+          "input_iou_delta": {
+            "front": -0.173383,
+            "top": -0.35325,
+            "lsv": -0.275311,
+            "rsv": -0.22313
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.49967,
+            "boundary_f1_2px": 0.19542,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5317,
+                "projected_empty_fraction": 0.985142
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 59556,
+          "input_iou_delta": {
+            "front": -0.306931,
+            "top": -0.516347,
+            "lsv": -0.42808,
+            "rsv": -0.37486
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.452592,
+            "boundary_f1_2px": 0.055527,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5317,
+                "projected_empty_fraction": 0.497085
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_013",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.701689,
+        "boundary_f1_2px": 0.207277,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 7072,
+            "projected_empty_fraction": 0.839367
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3636,
+          "input_iou_delta": {
+            "front": -0.010526,
+            "top": -0.005481,
+            "lsv": -0.007819,
+            "rsv": 0.00326
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.699201,
+            "boundary_f1_2px": 0.272412,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7072,
+                "projected_empty_fraction": 0.884333
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 14957,
+          "input_iou_delta": {
+            "front": -0.059127,
+            "top": -0.03049,
+            "lsv": -0.076042,
+            "rsv": -0.029472
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.678067,
+            "boundary_f1_2px": 0.274479,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7072,
+                "projected_empty_fraction": 0.955317
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 45566,
+          "input_iou_delta": {
+            "front": -0.235162,
+            "top": -0.33299,
+            "lsv": -0.303823,
+            "rsv": -0.280252
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.53474,
+            "boundary_f1_2px": 0.234321,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7072,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 68032,
+          "input_iou_delta": {
+            "front": -0.446361,
+            "top": -0.572113,
+            "lsv": -0.529315,
+            "rsv": -0.514715
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.395406,
+            "boundary_f1_2px": 0.208853,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7072,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_014",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.664247,
+        "boundary_f1_2px": 0.240437,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4721,
+            "projected_empty_fraction": 0.652404
+          },
+          {
+            "target_area_px": 544,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4266,
+          "input_iou_delta": {
+            "front": -0.001683,
+            "top": -0.003067,
+            "lsv": -0.006086,
+            "rsv": -0.000591
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": true,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": true,
+          "angled": {
+            "silhouette_iou": 0.659268,
+            "boundary_f1_2px": 0.213455,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4721,
+                "projected_empty_fraction": 0.708536
+              },
+              {
+                "target_area_px": 544,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 16749,
+          "input_iou_delta": {
+            "front": -0.02061,
+            "top": -0.054601,
+            "lsv": -0.082965,
+            "rsv": -0.020137
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.652542,
+            "boundary_f1_2px": 0.268524,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4721,
+                "projected_empty_fraction": 0.855327
+              },
+              {
+                "target_area_px": 544,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 48237,
+          "input_iou_delta": {
+            "front": -0.117561,
+            "top": -0.402454,
+            "lsv": -0.353885,
+            "rsv": -0.229131
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.555479,
+            "boundary_f1_2px": 0.281923,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4721,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 544,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 75133,
+          "input_iou_delta": {
+            "front": -0.264985,
+            "top": -0.558282,
+            "lsv": -0.509104,
+            "rsv": -0.399014
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.505171,
+            "boundary_f1_2px": 0.084991,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4721,
+                "projected_empty_fraction": 0.977971
+              },
+              {
+                "target_area_px": 544,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_016",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.659006,
+        "boundary_f1_2px": 0.209301,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 7766,
+            "projected_empty_fraction": 0.868787
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 2880,
+          "input_iou_delta": {
+            "front": -0.007266,
+            "top": -0.007465,
+            "lsv": -0.027013,
+            "rsv": -0.004002
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.64849,
+            "boundary_f1_2px": 0.19233,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7766,
+                "projected_empty_fraction": 0.896858
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 12139,
+          "input_iou_delta": {
+            "front": -0.058129,
+            "top": -0.081294,
+            "lsv": -0.144851,
+            "rsv": -0.07924
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.585349,
+            "boundary_f1_2px": 0.213666,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7766,
+                "projected_empty_fraction": 0.922998
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 32688,
+          "input_iou_delta": {
+            "front": -0.238874,
+            "top": -0.418913,
+            "lsv": -0.386848,
+            "rsv": -0.343119
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.447874,
+            "boundary_f1_2px": 0.182402,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7766,
+                "projected_empty_fraction": 0.984934
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 47609,
+          "input_iou_delta": {
+            "front": -0.418711,
+            "top": -0.60929,
+            "lsv": -0.537637,
+            "rsv": -0.513433
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.33524,
+            "boundary_f1_2px": 0.044485,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 7766,
+                "projected_empty_fraction": 0.539274
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_017",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.685414,
+        "boundary_f1_2px": 0.133562,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 3128,
+            "projected_empty_fraction": 0.852302
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4224,
+          "input_iou_delta": {
+            "front": -0.000936,
+            "top": -0.005161,
+            "lsv": -0.006261,
+            "rsv": -0.000816
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": true,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": true,
+          "angled": {
+            "silhouette_iou": 0.675907,
+            "boundary_f1_2px": 0.119088,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3128,
+                "projected_empty_fraction": 0.875959
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 18182,
+          "input_iou_delta": {
+            "front": -0.007649,
+            "top": -0.038991,
+            "lsv": -0.045703,
+            "rsv": -0.025832
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.665216,
+            "boundary_f1_2px": 0.154621,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3128,
+                "projected_empty_fraction": 0.926471
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.166667
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 60371,
+          "input_iou_delta": {
+            "front": -0.11177,
+            "top": -0.230505,
+            "lsv": -0.252619,
+            "rsv": -0.243162
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.608929,
+            "boundary_f1_2px": 0.283011,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3128,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.722222
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 97422,
+          "input_iou_delta": {
+            "front": -0.310334,
+            "top": -0.472764,
+            "lsv": -0.497866,
+            "rsv": -0.490052
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.637245,
+            "boundary_f1_2px": 0.104278,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 3128,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_018",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.695487,
+        "boundary_f1_2px": 0.29224,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5928,
+            "projected_empty_fraction": 0.832152
+          },
+          {
+            "target_area_px": 30,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3891,
+          "input_iou_delta": {
+            "front": -0.008541,
+            "top": -0.011246,
+            "lsv": -0.003926,
+            "rsv": -0.012108
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.692196,
+            "boundary_f1_2px": 0.329738,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5928,
+                "projected_empty_fraction": 0.872638
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 14910,
+          "input_iou_delta": {
+            "front": -0.027631,
+            "top": -0.080287,
+            "lsv": -0.068391,
+            "rsv": -0.089656
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.65368,
+            "boundary_f1_2px": 0.227843,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5928,
+                "projected_empty_fraction": 0.931343
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 42045,
+          "input_iou_delta": {
+            "front": -0.142678,
+            "top": -0.348953,
+            "lsv": -0.303305,
+            "rsv": -0.304196
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.510709,
+            "boundary_f1_2px": 0.210008,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5928,
+                "projected_empty_fraction": 0.98195
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 64487,
+          "input_iou_delta": {
+            "front": -0.295152,
+            "top": -0.522024,
+            "lsv": -0.469784,
+            "rsv": -0.470983
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.513037,
+            "boundary_f1_2px": 0.061383,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5928,
+                "projected_empty_fraction": 0.461876
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_019",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.60887,
+        "boundary_f1_2px": 0.181999,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5539,
+            "projected_empty_fraction": 0.919661
+          },
+          {
+            "target_area_px": 49,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 30,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4283,
+          "input_iou_delta": {
+            "front": -0.010723,
+            "top": -0.006347,
+            "lsv": -0.013177,
+            "rsv": -0.022643
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.594287,
+            "boundary_f1_2px": 0.170171,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5539,
+                "projected_empty_fraction": 0.933381
+              },
+              {
+                "target_area_px": 49,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 17792,
+          "input_iou_delta": {
+            "front": -0.064018,
+            "top": -0.076954,
+            "lsv": -0.129987,
+            "rsv": -0.130003
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.543289,
+            "boundary_f1_2px": 0.174241,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5539,
+                "projected_empty_fraction": 0.966962
+              },
+              {
+                "target_area_px": 49,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 44733,
+          "input_iou_delta": {
+            "front": -0.386945,
+            "top": -0.593019,
+            "lsv": -0.516359,
+            "rsv": -0.506116
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.365084,
+            "boundary_f1_2px": 0.195042,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5539,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 49,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.233333
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.4
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 58498,
+          "input_iou_delta": {
+            "front": -0.70861,
+            "top": -0.746926,
+            "lsv": -0.7191,
+            "rsv": -0.708286
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.291517,
+            "boundary_f1_2px": 0.069293,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5539,
+                "projected_empty_fraction": 0.63748
+              },
+              {
+                "target_area_px": 49,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 30,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 24,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_021",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.6825,
+        "boundary_f1_2px": 0.191899,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5620,
+            "projected_empty_fraction": 0.868683
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 5035,
+          "input_iou_delta": {
+            "front": -0.007875,
+            "top": -0.011162,
+            "lsv": -0.023406,
+            "rsv": -0.013168
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.663008,
+            "boundary_f1_2px": 0.149064,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5620,
+                "projected_empty_fraction": 0.88968
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 17517,
+          "input_iou_delta": {
+            "front": -0.05746,
+            "top": -0.070913,
+            "lsv": -0.104391,
+            "rsv": -0.071373
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.63524,
+            "boundary_f1_2px": 0.123882,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5620,
+                "projected_empty_fraction": 0.935765
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 48458,
+          "input_iou_delta": {
+            "front": -0.209194,
+            "top": -0.399212,
+            "lsv": -0.350805,
+            "rsv": -0.310482
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.531856,
+            "boundary_f1_2px": 0.149767,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5620,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 72571,
+          "input_iou_delta": {
+            "front": -0.358162,
+            "top": -0.580762,
+            "lsv": -0.53342,
+            "rsv": -0.500872
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.474758,
+            "boundary_f1_2px": 0.115709,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5620,
+                "projected_empty_fraction": 0.686477
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_022",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.706292,
+        "boundary_f1_2px": 0.188389,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 2667,
+            "projected_empty_fraction": 0.785527
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3721,
+          "input_iou_delta": {
+            "front": -0.017264,
+            "top": -0.00542,
+            "lsv": 0.000192,
+            "rsv": -0.001341
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.695292,
+            "boundary_f1_2px": 0.160532,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2667,
+                "projected_empty_fraction": 0.814023
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 15864,
+          "input_iou_delta": {
+            "front": -0.045248,
+            "top": -0.028004,
+            "lsv": -0.049244,
+            "rsv": -0.064057
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.667025,
+            "boundary_f1_2px": 0.151794,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2667,
+                "projected_empty_fraction": 0.853768
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 49413,
+          "input_iou_delta": {
+            "front": -0.135563,
+            "top": -0.331828,
+            "lsv": -0.284509,
+            "rsv": -0.288926
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.576077,
+            "boundary_f1_2px": 0.194743,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2667,
+                "projected_empty_fraction": 0.989501
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 79319,
+          "input_iou_delta": {
+            "front": -0.242777,
+            "top": -0.481482,
+            "lsv": -0.450138,
+            "rsv": -0.453229
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.557957,
+            "boundary_f1_2px": 0.088299,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 2667,
+                "projected_empty_fraction": 0.773528
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_024",
+      "split": "train",
+      "baseline": {
+        "silhouette_iou": 0.670628,
+        "boundary_f1_2px": 0.35682,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 8374,
+            "projected_empty_fraction": 0.868999
+          },
+          {
+            "target_area_px": 104,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 17,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4151,
+          "input_iou_delta": {
+            "front": -0.011057,
+            "top": -0.010156,
+            "lsv": -0.024024,
+            "rsv": -0.022004
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.665015,
+            "boundary_f1_2px": 0.402439,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 8374,
+                "projected_empty_fraction": 0.908407
+              },
+              {
+                "target_area_px": 104,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 17,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 2.0,
+          "removed_voxels": 15488,
+          "input_iou_delta": {
+            "front": -0.112981,
+            "top": -0.112145,
+            "lsv": -0.183377,
+            "rsv": -0.16057
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.589,
+            "boundary_f1_2px": 0.340068,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 8374,
+                "projected_empty_fraction": 0.956054
+              },
+              {
+                "target_area_px": 104,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 17,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 4.0,
+          "removed_voxels": 34833,
+          "input_iou_delta": {
+            "front": -0.555288,
+            "top": -0.684723,
+            "lsv": -0.591882,
+            "rsv": -0.563658
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.300765,
+            "boundary_f1_2px": 0.229218,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 8374,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 104,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 17,
+                "projected_empty_fraction": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "radius_voxels": 6.0,
+          "removed_voxels": 41369,
+          "input_iou_delta": {
+            "front": -0.784615,
+            "top": -0.833263,
+            "lsv": -0.74732,
+            "rsv": -0.717029
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.256862,
+            "boundary_f1_2px": 0.117672,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 8374,
+                "projected_empty_fraction": 0.355863
+              },
+              {
+                "target_area_px": 104,
+                "projected_empty_fraction": 0.269231
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 17,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "ring_004",
+      "split": "val",
+      "baseline": {
+        "silhouette_iou": 0.654518,
+        "boundary_f1_2px": 0.203456,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.82218
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.666667
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4429,
+          "input_iou_delta": {
+            "front": -0.003492,
+            "top": -0.019651,
+            "lsv": -0.012303,
+            "rsv": 0.00393
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.651679,
+            "boundary_f1_2px": 0.199654,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4707,
+                "projected_empty_fraction": 0.857446
+              },
+              {
+                "target_area_px": 21,
+                "projected_empty_fraction": 0.761905
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 1.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 18,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          },
+          "mesh": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_004/rounded_hull.obj",
+          "mesh_sha256": "6b939ad3371490f2f510ce5f6f673ddfc36726062c885289c580ac04915f7ce8",
+          "preview": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_004/angled_comparison.png"
+        }
+      ]
+    },
+    {
+      "object_id": "ring_012",
+      "split": "val",
+      "baseline": {
+        "silhouette_iou": 0.651284,
+        "boundary_f1_2px": 0.23198,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5340,
+            "projected_empty_fraction": 0.855431
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 3161,
+          "input_iou_delta": {
+            "front": -0.003864,
+            "top": -0.009108,
+            "lsv": -0.013115,
+            "rsv": -0.001229
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": true
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.641883,
+            "boundary_f1_2px": 0.224812,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 5340,
+                "projected_empty_fraction": 0.876592
+              }
+            ]
+          },
+          "mesh": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_012/rounded_hull.obj",
+          "mesh_sha256": "000bbb0d6dfc2d2e4c7e5a579f24cefec98de44c0331cb9eccd0392d50470a11",
+          "preview": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_012/angled_comparison.png"
+        }
+      ]
+    },
+    {
+      "object_id": "ring_020",
+      "split": "val",
+      "baseline": {
+        "silhouette_iou": 0.683999,
+        "boundary_f1_2px": 0.176737,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4064,
+            "projected_empty_fraction": 0.908465
+          },
+          {
+            "target_area_px": 25,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "trials": [
+        {
+          "radius_voxels": 1.0,
+          "removed_voxels": 4878,
+          "input_iou_delta": {
+            "front": -0.019911,
+            "top": -0.005444,
+            "lsv": -0.013677,
+            "rsv": -0.013268
+          },
+          "checks": {
+            "changed_geometry": true,
+            "input_overlap_retained": false,
+            "closed_metal_body_and_tunnel_count_retained": false
+          },
+          "eligible": false,
+          "angled": {
+            "silhouette_iou": 0.666906,
+            "boundary_f1_2px": 0.180518,
+            "enclosed_openings_largest_first": [
+              {
+                "target_area_px": 4064,
+                "projected_empty_fraction": 0.919537
+              },
+              {
+                "target_area_px": 25,
+                "projected_empty_fraction": 0.0
+              },
+              {
+                "target_area_px": 20,
+                "projected_empty_fraction": 0.0
+              }
+            ]
+          },
+          "mesh": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_020/rounded_hull.obj",
+          "mesh_sha256": "d5a7282b174722b20bf27c04f44a1eb1ff355125dd1c6e31cc9879413ec5bcd9",
+          "preview": "dataset/phase_runs/v1/stl1_rounded_hull_v1/ring_020/angled_comparison.png"
+        }
+      ]
+    }
+  ]
+}
