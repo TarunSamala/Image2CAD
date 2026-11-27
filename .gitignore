@@ -29,11 +29,13 @@ models/*.pt
 models/metric_depth/
 models/hunyuan3d_2mv/
 models/triposr/
+models/instantmesh/
 
 # The pinned Hunyuan license restricts distribution of generated output.
 dataset/phase_runs/v1/stl1_hunyuan_pilot_v1/
 dataset/phase_runs/v1/stl1_hunyuan_relief_transfer_v1/
 dataset/phase_runs/v1/stl1_hunyuan_front_patch_v1/
+dataset/phase_runs/v1/stl1_hunyuan_head_alignment_v1/
 dataset/phase_runs/v1/stl1_generator_structure_screen_v1/
 
 # Reproducible metric-depth tensors and model-side auxiliaries.
@@ -78,6 +80,13 @@ dataset/external_ring_v1/artifacts/
 
 # Browser-generated reconstruction jobs are local runtime outputs.
 dataset/phase_runs/v1/studio_image_to_3d/
+studio/static/parametric/ring01/
+
+# Local Pixal3D decoder cache and high-volume replay geometry.
+models/pixal3d_replay/
+dataset/phase_runs/v1/stl1_pixal3d_v1/ring_004_single_view_space/*.obj
+dataset/phase_runs/v1/stl1_pixal3d_v1/ring_004_single_view_space/*.glb
+dataset/phase_runs/v1/stl1_pixal3d_v1/ring_004_single_view_space/*.npz
 
 # Blind benchmark meshes and depth tensors are reproducible from the retained
 # source assets and scripts. Compact reports and comparison previews stay tracked.
