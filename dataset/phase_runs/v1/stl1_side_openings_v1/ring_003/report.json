@@ -1,0 +1,115 @@
+{
+  "object_id": "ring_003",
+  "split": "train",
+  "candidate_holes": {
+    "left": 1,
+    "right": 1
+  },
+  "matches": [
+    {
+      "left_center_grid_xy": [
+        84.4715909090909,
+        63.30113636363637
+      ],
+      "right_center_mirrored_grid_xy": [
+        82.38157894736842,
+        63.03947368421053
+      ],
+      "center_distance_grid_px": 2.106327932195594,
+      "registered_shape_iou": 0.8531073446327684,
+      "left_area_px": 176,
+      "right_area_px": 152,
+      "fused_area_px": 152
+    }
+  ],
+  "pair_diagnostics": [
+    {
+      "left_center_grid_xy": [
+        84.4715909090909,
+        63.30113636363637
+      ],
+      "right_center_mirrored_grid_xy": [
+        82.38157894736842,
+        63.03947368421053
+      ],
+      "center_distance_grid_px": 2.106327932195594,
+      "registered_shape_iou": 0.8531073446327684,
+      "within_center_distance": true,
+      "passes_shape_overlap": true
+    }
+  ],
+  "source_image_hashes": {
+    "front": "b458e11bddf23f799656d138080a3b458b339137db3de5ba432555335e7272af",
+    "top": "4253b9d67c2a28db8355167945f0906b3880b4dfeda9a5ed74c72e8482192e74",
+    "lsv": "a68acdf43070bd481feaf691e7cdc36dce646466a7695658dbfbdd4c6608d846",
+    "rsv": "115d336e8cf2ef1e5bcb075f8d9dee22a8aa4059d32fa2bbb75e3be3dad7b2a8"
+  },
+  "matched_pixels": 152,
+  "baseline_filled_pixels": 19,
+  "decision": "passes_source_structure_checks",
+  "removed_voxels_proposed": 896,
+  "candidate_checks": {
+    "closed_connected_body": true,
+    "tunnel_count_change_bounded": true,
+    "source_iou_preserved": true,
+    "matched_region_cleared": true
+  },
+  "source_iou_deltas": {
+    "front": 0.0,
+    "top": 0.0,
+    "lsv": 0.002849526294638749,
+    "rsv": -0.0031619519937620133
+  },
+  "baseline_euler": -62,
+  "candidate_euler": -62,
+  "unused_angled_view": {
+    "baseline": {
+      "silhouette_iou": 0.693756,
+      "boundary_f1_2px": 0.15881,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 4789,
+          "projected_empty_fraction": 0.910629
+        },
+        {
+          "target_area_px": 667,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 277,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 16,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    },
+    "candidate": {
+      "silhouette_iou": 0.693074,
+      "boundary_f1_2px": 0.158384,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 4789,
+          "projected_empty_fraction": 0.910629
+        },
+        {
+          "target_area_px": 667,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 277,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 16,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    }
+  },
+  "unused_angle_guard_passed": true,
+  "mesh": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_003/side_opening_candidate.obj",
+  "mesh_sha256": "6eb27c3f77b076a23dce639b664b94dedbf8481fc5c07109490b5f621a1f0f73",
+  "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_003/comparison.png"
+}
