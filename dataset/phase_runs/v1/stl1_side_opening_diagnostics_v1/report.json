@@ -1,0 +1,179 @@
+{
+  "method": "compare matched source regions under centering and diagnostic area normalization at three resolutions",
+  "scope": "two train controls and one validation diagnosis",
+  "claims": {
+    "changes_prior_gate_or_meshes": false,
+    "physical_occlusion_established": false
+  },
+  "interpretation": "Direct agreement is the overlap of the unshifted observations in the frozen hull frame. Any cut outside that overlap is an inferred boundary refinement.",
+  "objects": [
+    {
+      "object_id": "ring_003",
+      "split": "train",
+      "frozen_decision": "passes_source_structure_checks",
+      "source_image_hashes": {
+        "front": "b458e11bddf23f799656d138080a3b458b339137db3de5ba432555335e7272af",
+        "top": "4253b9d67c2a28db8355167945f0906b3880b4dfeda9a5ed74c72e8482192e74",
+        "lsv": "a68acdf43070bd481feaf691e7cdc36dce646466a7695658dbfbdd4c6608d846",
+        "rsv": "115d336e8cf2ef1e5bcb075f8d9dee22a8aa4059d32fa2bbb75e3be3dad7b2a8"
+      },
+      "per_resolution": [
+        {
+          "grid_size": 128,
+          "left_area_px": 176,
+          "right_area_px": 152,
+          "smaller_to_larger_opening_area": 0.8636363636363636,
+          "smaller_to_larger_whole_outline_area": 0.9392735527809307,
+          "center_gap_px": 2.106327932195594,
+          "iou_before_center_alignment": 0.7446808510638298,
+          "iou_after_center_alignment": 0.8531073446327684,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.8153846153846154,
+          "smaller_centered_mask_covered_fraction": 0.993421052631579
+        },
+        {
+          "grid_size": 256,
+          "left_area_px": 761,
+          "right_area_px": 643,
+          "smaller_to_larger_opening_area": 0.8449408672798949,
+          "smaller_to_larger_whole_outline_area": 0.9416072974232639,
+          "center_gap_px": 4.648356361715808,
+          "iou_before_center_alignment": 0.7311960542540074,
+          "iou_after_center_alignment": 0.8352941176470589,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.8704156479217604,
+          "smaller_centered_mask_covered_fraction": 0.9937791601866252
+        },
+        {
+          "grid_size": 512,
+          "left_area_px": 3231,
+          "right_area_px": 2625,
+          "smaller_to_larger_opening_area": 0.8124419684308264,
+          "smaller_to_larger_whole_outline_area": 0.9468372884101401,
+          "center_gap_px": 10.301230240369405,
+          "iou_before_center_alignment": 0.7092819614711033,
+          "iou_after_center_alignment": 0.8096415327564895,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.8883680046879578,
+          "smaller_centered_mask_covered_fraction": 0.9980952380952381
+        }
+      ],
+      "frozen_frame_hull_evidence": {
+        "common_observed_open_pixels": 140,
+        "common_pixels_filled_in_hull": 0,
+        "left_only_open_pixels": 36,
+        "right_only_open_pixels": 12
+      },
+      "preview": "dataset/phase_runs/v1/stl1_side_opening_diagnostics_v1/ring_003/comparison.png"
+    },
+    {
+      "object_id": "ring_010",
+      "split": "train",
+      "frozen_decision": "passes_source_structure_checks",
+      "source_image_hashes": {
+        "front": "85fef708df474464e5094eb7e47aa2b3a28476b0d489f81e6b509ead2e795127",
+        "top": "3bfb90713ed7a1bef17115ddbd98a9e83a1e0a31bd470dc4650ee56504499c2a",
+        "lsv": "8243ab1e234c5b52dd574a8a76847f15a9295dda40e48a3415df6fddf79e210c",
+        "rsv": "a2c3c6aa4a132b7f6ad1d200a00e32ba076226b2cb5bd6bf6dededd1d4049758"
+      },
+      "per_resolution": [
+        {
+          "grid_size": 128,
+          "left_area_px": 46,
+          "right_area_px": 25,
+          "smaller_to_larger_opening_area": 0.5434782608695652,
+          "smaller_to_larger_whole_outline_area": 0.9868194842406877,
+          "center_gap_px": 1.2935302145211007,
+          "iou_before_center_alignment": 0.39215686274509803,
+          "iou_after_center_alignment": 0.5434782608695652,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.6440677966101694,
+          "smaller_centered_mask_covered_fraction": 1.0
+        },
+        {
+          "grid_size": 256,
+          "left_area_px": 184,
+          "right_area_px": 100,
+          "smaller_to_larger_opening_area": 0.5434782608695652,
+          "smaller_to_larger_whole_outline_area": 0.984029401937855,
+          "center_gap_px": 1.9414297393653523,
+          "iou_before_center_alignment": 0.43434343434343436,
+          "iou_after_center_alignment": 0.5434782608695652,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.7980769230769231,
+          "smaller_centered_mask_covered_fraction": 1.0
+        },
+        {
+          "grid_size": 512,
+          "left_area_px": 765,
+          "right_area_px": 412,
+          "smaller_to_larger_opening_area": 0.538562091503268,
+          "smaller_to_larger_whole_outline_area": 0.9852474413784169,
+          "center_gap_px": 3.9318182045587626,
+          "iou_before_center_alignment": 0.43013365735115433,
+          "iou_after_center_alignment": 0.538562091503268,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.8940886699507389,
+          "smaller_centered_mask_covered_fraction": 1.0
+        }
+      ],
+      "frozen_frame_hull_evidence": {
+        "common_observed_open_pixels": 20,
+        "common_pixels_filled_in_hull": 0,
+        "left_only_open_pixels": 26,
+        "right_only_open_pixels": 5
+      },
+      "preview": "dataset/phase_runs/v1/stl1_side_opening_diagnostics_v1/ring_010/comparison.png"
+    },
+    {
+      "object_id": "ring_004",
+      "split": "val",
+      "frozen_decision": "no_matched_opening",
+      "source_image_hashes": {
+        "front": "028fc8d1e7eea4a4d3ed507a4fb9a9dc78b5a94a7c863a91639d5e6dc95c3e30",
+        "top": "ddf4c248bf394d310d51de018d8b71d20f8d62f68f3aeb85842ebcd32ff18612",
+        "lsv": "1316e5e81c1747778ada5691c9b5a30ed84e6855f2adfd089f41ecae5338bad7",
+        "rsv": "cb663aee7952a44d9435a18ffb15b7aaff74d83a252e6c820c36ccc6edaa3c0b"
+      },
+      "per_resolution": [
+        {
+          "grid_size": 128,
+          "left_area_px": 49,
+          "right_area_px": 16,
+          "smaller_to_larger_opening_area": 0.32653061224489793,
+          "smaller_to_larger_whole_outline_area": 0.9182943603851444,
+          "center_gap_px": 1.350065943134697,
+          "iou_before_center_alignment": 0.32653061224489793,
+          "iou_after_center_alignment": 0.32653061224489793,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.7543859649122807,
+          "smaller_centered_mask_covered_fraction": 1.0
+        },
+        {
+          "grid_size": 256,
+          "left_area_px": 207,
+          "right_area_px": 65,
+          "smaller_to_larger_opening_area": 0.3140096618357488,
+          "smaller_to_larger_whole_outline_area": 0.9221448827017272,
+          "center_gap_px": 2.7512558083400984,
+          "iou_before_center_alignment": 0.3140096618357488,
+          "iou_after_center_alignment": 0.3140096618357488,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.776824034334764,
+          "smaller_centered_mask_covered_fraction": 1.0
+        },
+        {
+          "grid_size": 512,
+          "left_area_px": 838,
+          "right_area_px": 263,
+          "smaller_to_larger_opening_area": 0.3138424821002387,
+          "smaller_to_larger_whole_outline_area": 0.9219970988723036,
+          "center_gap_px": 5.843390635424029,
+          "iou_before_center_alignment": 0.3138424821002387,
+          "iou_after_center_alignment": 0.3138424821002387,
+          "iou_after_center_and_area_alignment_diagnostic_only": 0.7679324894514767,
+          "smaller_centered_mask_covered_fraction": 1.0
+        }
+      ],
+      "frozen_frame_hull_evidence": {
+        "common_observed_open_pixels": 16,
+        "common_pixels_filled_in_hull": 0,
+        "left_only_open_pixels": 33,
+        "right_only_open_pixels": 0
+      },
+      "preview": "dataset/phase_runs/v1/stl1_side_opening_diagnostics_v1/ring_004/comparison.png"
+    }
+  ]
+}
