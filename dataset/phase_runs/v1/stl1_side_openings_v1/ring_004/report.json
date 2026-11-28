@@ -1,0 +1,91 @@
+{
+  "object_id": "ring_004",
+  "split": "val",
+  "candidate_holes": {
+    "left": 1,
+    "right": 1
+  },
+  "matches": [],
+  "pair_diagnostics": [
+    {
+      "left_center_grid_xy": [
+        84.34693877551021,
+        63.40816326530612
+      ],
+      "right_center_mirrored_grid_xy": [
+        83.0,
+        63.5
+      ],
+      "center_distance_grid_px": 1.350065943134697,
+      "registered_shape_iou": 0.32653061224489793,
+      "within_center_distance": true,
+      "passes_shape_overlap": false
+    }
+  ],
+  "source_image_hashes": {
+    "front": "028fc8d1e7eea4a4d3ed507a4fb9a9dc78b5a94a7c863a91639d5e6dc95c3e30",
+    "top": "ddf4c248bf394d310d51de018d8b71d20f8d62f68f3aeb85842ebcd32ff18612",
+    "lsv": "1316e5e81c1747778ada5691c9b5a30ed84e6855f2adfd089f41ecae5338bad7",
+    "rsv": "cb663aee7952a44d9435a18ffb15b7aaff74d83a252e6c820c36ccc6edaa3c0b"
+  },
+  "matched_pixels": 0,
+  "baseline_filled_pixels": 0,
+  "decision": "no_matched_opening",
+  "removed_voxels_proposed": 0,
+  "unused_angled_view": {
+    "baseline": {
+      "silhouette_iou": 0.654518,
+      "boundary_f1_2px": 0.203456,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 4707,
+          "projected_empty_fraction": 0.82218
+        },
+        {
+          "target_area_px": 21,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.666667
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    },
+    "candidate": {
+      "silhouette_iou": 0.654518,
+      "boundary_f1_2px": 0.203456,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 4707,
+          "projected_empty_fraction": 0.82218
+        },
+        {
+          "target_area_px": 21,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.666667
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.0
+        },
+        {
+          "target_area_px": 18,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    }
+  },
+  "unused_angle_guard_passed": true,
+  "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_004/comparison.png"
+}
