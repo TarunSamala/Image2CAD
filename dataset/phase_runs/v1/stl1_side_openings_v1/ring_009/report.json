@@ -1,0 +1,52 @@
+{
+  "object_id": "ring_009",
+  "split": "train",
+  "candidate_holes": {
+    "left": 1,
+    "right": 0
+  },
+  "matches": [],
+  "pair_diagnostics": [],
+  "source_image_hashes": {
+    "front": "8b6d1d847080297c91baaad4399f2fa32331546ffd4c8493bf29c040a6b9a301",
+    "top": "5e285180280068881346b2a40e4cb412b6abfe813355f0e070d3391c46a48010",
+    "lsv": "3774dff4803b8f3e500e401f1c7e1e3e28bd1b4c5de250bc966251665d52e520",
+    "rsv": "efb5e3f44194b92607d7d7ae860fccc8c1d48fcbee4ee46918687c8c0c7a6ccd"
+  },
+  "matched_pixels": 0,
+  "baseline_filled_pixels": 0,
+  "decision": "no_matched_opening",
+  "removed_voxels_proposed": 0,
+  "unused_angled_view": {
+    "baseline": {
+      "silhouette_iou": 0.696244,
+      "boundary_f1_2px": 0.25414,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 6517,
+          "projected_empty_fraction": 0.722111
+        },
+        {
+          "target_area_px": 209,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    },
+    "candidate": {
+      "silhouette_iou": 0.696244,
+      "boundary_f1_2px": 0.25414,
+      "enclosed_openings_largest_first": [
+        {
+          "target_area_px": 6517,
+          "projected_empty_fraction": 0.722111
+        },
+        {
+          "target_area_px": 209,
+          "projected_empty_fraction": 0.0
+        }
+      ]
+    }
+  },
+  "unused_angle_guard_passed": true,
+  "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_009/comparison.png"
+}
