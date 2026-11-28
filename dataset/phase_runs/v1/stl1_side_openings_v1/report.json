@@ -1,0 +1,732 @@
+{
+  "method": "match backdrop-like enclosed holes in the opposing side images; clear matched silhouette rays",
+  "settings": {
+    "minimum_area_px": 6,
+    "maximum_center_distance_px": 4.0,
+    "minimum_pair_iou": 0.5,
+    "minimum_background_support": 0.8,
+    "pixel_allowance": 2,
+    "maximum_source_iou_loss": 0.005,
+    "maximum_unused_angle_iou_loss": 0.01
+  },
+  "limits": [
+    "Only the 18 training and three validation rings were inspected.",
+    "The angled image is used for independent screening. It does not define the cut.",
+    "The projection uses approximate cameras; visible negative space does not establish hidden interior shape."
+  ],
+  "objects": [
+    {
+      "object_id": "ring_001",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "958e32f547d19aa55756153690927306c1c60562fb8fdf72a24dfa4ae0bcb51b",
+        "top": "70a65e7a2dff0f0306f5d7ae764e24015508c114903b94d769db3356f3679d98",
+        "lsv": "07bc65ac68158ca9bf03bede6faa5459950fc6713b8bf3edfaa885726e389741",
+        "rsv": "8708130bfb6710ce44d565aba6a28f366a7bd448da3ccf0dcdfa6e14934c3cd2"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_002",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "5dd7cda09f2635217cbe4aea6174953622e795408b6814b8601134f0ec4c6606",
+        "top": "9481e10ad60b82fe965170fb0d2a391c0309fbe2c20f93fad948e680d5a62ddc",
+        "lsv": "58620d50df90d7aa519d2270c81ebf9a0c5fd1c69c7701154027f12c4d810e9b",
+        "rsv": "05b2931e52bf33fe4810306733d4b2a1920e8ded51591e2ae9ff05d969873431"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_003",
+      "split": "train",
+      "candidate_holes": {
+        "left": 1,
+        "right": 1
+      },
+      "matches": [
+        {
+          "left_center_grid_xy": [
+            84.4715909090909,
+            63.30113636363637
+          ],
+          "right_center_mirrored_grid_xy": [
+            82.38157894736842,
+            63.03947368421053
+          ],
+          "center_distance_grid_px": 2.106327932195594,
+          "registered_shape_iou": 0.8531073446327684,
+          "left_area_px": 176,
+          "right_area_px": 152,
+          "fused_area_px": 152
+        }
+      ],
+      "pair_diagnostics": [
+        {
+          "left_center_grid_xy": [
+            84.4715909090909,
+            63.30113636363637
+          ],
+          "right_center_mirrored_grid_xy": [
+            82.38157894736842,
+            63.03947368421053
+          ],
+          "center_distance_grid_px": 2.106327932195594,
+          "registered_shape_iou": 0.8531073446327684,
+          "within_center_distance": true,
+          "passes_shape_overlap": true
+        }
+      ],
+      "source_image_hashes": {
+        "front": "b458e11bddf23f799656d138080a3b458b339137db3de5ba432555335e7272af",
+        "top": "4253b9d67c2a28db8355167945f0906b3880b4dfeda9a5ed74c72e8482192e74",
+        "lsv": "a68acdf43070bd481feaf691e7cdc36dce646466a7695658dbfbdd4c6608d846",
+        "rsv": "115d336e8cf2ef1e5bcb075f8d9dee22a8aa4059d32fa2bbb75e3be3dad7b2a8"
+      },
+      "matched_pixels": 152,
+      "baseline_filled_pixels": 19,
+      "decision": "passes_source_structure_checks",
+      "removed_voxels_proposed": 896,
+      "candidate_checks": {
+        "closed_connected_body": true,
+        "tunnel_count_change_bounded": true,
+        "source_iou_preserved": true,
+        "matched_region_cleared": true
+      },
+      "source_iou_deltas": {
+        "front": 0.0,
+        "top": 0.0,
+        "lsv": 0.002849526294638749,
+        "rsv": -0.0031619519937620133
+      },
+      "baseline_euler": -62,
+      "candidate_euler": -62,
+      "unused_angled_view": {
+        "baseline": {
+          "silhouette_iou": 0.693756,
+          "boundary_f1_2px": 0.15881,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4789,
+              "projected_empty_fraction": 0.910629
+            },
+            {
+              "target_area_px": 667,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 277,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 16,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        },
+        "candidate": {
+          "silhouette_iou": 0.693074,
+          "boundary_f1_2px": 0.158384,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4789,
+              "projected_empty_fraction": 0.910629
+            },
+            {
+              "target_area_px": 667,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 277,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 16,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        }
+      },
+      "unused_angle_guard_passed": true,
+      "mesh": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_003/side_opening_candidate.obj",
+      "mesh_sha256": "6eb27c3f77b076a23dce639b664b94dedbf8481fc5c07109490b5f621a1f0f73",
+      "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_003/comparison.png"
+    },
+    {
+      "object_id": "ring_005",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "152c537f2fcdd1040cb1e0a9da4f9910c78d8c9c243b4c5cea20c64750cdacc5",
+        "top": "ce94eaf047d6d314a077263bb06827e17d449df10b9a53378a122a72ebff3e0f",
+        "lsv": "1a39c4de508699a360e2ecad3cebcb991053a649931e41db6a865ea99b88ba2f",
+        "rsv": "ddf423a2989b2282c9d1ced53c490b426bf2115835e6276ad850677f9043de52"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_006",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "87013c0216b4106192ca6277d4e02247f9701ab6c8e8bd7c495b393c8f6bac59",
+        "top": "fbec01b8d6aaff28e4a612f75dbed6c9868ffd157e0a9e93d3271ef3ccf8aded",
+        "lsv": "ad6f750c0128d8f42693d60ef0a9e1307f4fd7614ef52a219aace90c2ef28766",
+        "rsv": "3ea5d8ba70b3b7e61e652e2df2e421c7b38ae188199210ba558bd0d6a0834f3b"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_008",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "3750d312b2860fb99d588ac4b5cfd22dabefb12714dc828d75915716248697eb",
+        "top": "909d737ce4281c330589d5ee885e10113dab9e75d3c4cebee8a605fd97ba88e1",
+        "lsv": "7c6ec1a18420f8ebe652bda2634d746d53fcdb6eebb47618c74f8398a6e084e6",
+        "rsv": "150bf01ab8ee887d6e2b48fc7c1c1e4bf489e77355a6d60593a9e34d18b3dce6"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_009",
+      "split": "train",
+      "candidate_holes": {
+        "left": 1,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "8b6d1d847080297c91baaad4399f2fa32331546ffd4c8493bf29c040a6b9a301",
+        "top": "5e285180280068881346b2a40e4cb412b6abfe813355f0e070d3391c46a48010",
+        "lsv": "3774dff4803b8f3e500e401f1c7e1e3e28bd1b4c5de250bc966251665d52e520",
+        "rsv": "efb5e3f44194b92607d7d7ae860fccc8c1d48fcbee4ee46918687c8c0c7a6ccd"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening",
+      "removed_voxels_proposed": 0,
+      "unused_angled_view": {
+        "baseline": {
+          "silhouette_iou": 0.696244,
+          "boundary_f1_2px": 0.25414,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 6517,
+              "projected_empty_fraction": 0.722111
+            },
+            {
+              "target_area_px": 209,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        },
+        "candidate": {
+          "silhouette_iou": 0.696244,
+          "boundary_f1_2px": 0.25414,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 6517,
+              "projected_empty_fraction": 0.722111
+            },
+            {
+              "target_area_px": 209,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        }
+      },
+      "unused_angle_guard_passed": true,
+      "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_009/comparison.png"
+    },
+    {
+      "object_id": "ring_010",
+      "split": "train",
+      "candidate_holes": {
+        "left": 1,
+        "right": 1
+      },
+      "matches": [
+        {
+          "left_center_grid_xy": [
+            82.32608695652173,
+            60.76086956521739
+          ],
+          "right_center_mirrored_grid_xy": [
+            81.28,
+            60.0
+          ],
+          "center_distance_grid_px": 1.2935302145211007,
+          "registered_shape_iou": 0.5434782608695652,
+          "left_area_px": 46,
+          "right_area_px": 25,
+          "fused_area_px": 31
+        }
+      ],
+      "pair_diagnostics": [
+        {
+          "left_center_grid_xy": [
+            82.32608695652173,
+            60.76086956521739
+          ],
+          "right_center_mirrored_grid_xy": [
+            81.28,
+            60.0
+          ],
+          "center_distance_grid_px": 1.2935302145211007,
+          "registered_shape_iou": 0.5434782608695652,
+          "within_center_distance": true,
+          "passes_shape_overlap": true
+        }
+      ],
+      "source_image_hashes": {
+        "front": "85fef708df474464e5094eb7e47aa2b3a28476b0d489f81e6b509ead2e795127",
+        "top": "3bfb90713ed7a1bef17115ddbd98a9e83a1e0a31bd470dc4650ee56504499c2a",
+        "lsv": "8243ab1e234c5b52dd574a8a76847f15a9295dda40e48a3415df6fddf79e210c",
+        "rsv": "a2c3c6aa4a132b7f6ad1d200a00e32ba076226b2cb5bd6bf6dededd1d4049758"
+      },
+      "matched_pixels": 31,
+      "baseline_filled_pixels": 11,
+      "decision": "passes_source_structure_checks",
+      "removed_voxels_proposed": 356,
+      "candidate_checks": {
+        "closed_connected_body": true,
+        "tunnel_count_change_bounded": true,
+        "source_iou_preserved": true,
+        "matched_region_cleared": true
+      },
+      "source_iou_deltas": {
+        "front": 0.0,
+        "top": 0.0,
+        "lsv": 0.0018424469536347798,
+        "rsv": -0.0019916455225026386
+      },
+      "baseline_euler": -12,
+      "candidate_euler": -12,
+      "unused_angled_view": {
+        "baseline": {
+          "silhouette_iou": 0.693899,
+          "boundary_f1_2px": 0.124733,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4831,
+              "projected_empty_fraction": 0.892155
+            },
+            {
+              "target_area_px": 336,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        },
+        "candidate": {
+          "silhouette_iou": 0.693899,
+          "boundary_f1_2px": 0.124733,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4831,
+              "projected_empty_fraction": 0.892155
+            },
+            {
+              "target_area_px": 336,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        }
+      },
+      "unused_angle_guard_passed": true,
+      "mesh": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_010/side_opening_candidate.obj",
+      "mesh_sha256": "22f026dedc9bc37c15c81c3ff425817bf7696cde03c969b271e75ae3a396b4b0",
+      "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_010/comparison.png"
+    },
+    {
+      "object_id": "ring_011",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "04d1a7687ec9e1f2dacb00d38930767fb879b4898bc924543ca240d360ad2d98",
+        "top": "919f6372f5ac3e6f64c0186c47dc4f5bc7e7cca0c1f331088ce0c2fe6c76b030",
+        "lsv": "400ecbb3a0e9cbaa1a296ac71e84ec56325e5d378618c4caff9b1ebe2586d41f",
+        "rsv": "7258f1107961c83304d628e5b2690ba347698a88b8ca09bfb1a670f7a340b2d2"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_013",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "f2e88d57a15addf26f56ef98ba033a770f19acc8ff45384603da1615b59b417f",
+        "top": "2ab6708d6bf53e07f3a3a37c0ed9b57fe212961a3a617b99621684b5e2d5bd37",
+        "lsv": "75fb018e28c06f56f243072811292f9a4aca6f3037221c527852b99c793b4922",
+        "rsv": "46ae24ebb05848971d3e1f8b345bb6c5059e9d15778b65ee3caa49f50fb15dfa"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_014",
+      "split": "train",
+      "candidate_holes": {
+        "left": 1,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "6a4b8fb5812ca1230366700927e0f67a5cdf4205f39fdceaf3e46ff28f85d5aa",
+        "top": "60759f4ffafc2a9f47a91b024b912962d7216c313a95628ba7d5ce865e29409b",
+        "lsv": "c8ed08ded5ac453e9d4e79a62ef871e77c2697a97bb18e2a8547976f3329bff0",
+        "rsv": "42207168a95febbe666aef152259102d70eaa1fa128c7febda34f2b94c91f1d2"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening",
+      "removed_voxels_proposed": 0,
+      "unused_angled_view": {
+        "baseline": {
+          "silhouette_iou": 0.664247,
+          "boundary_f1_2px": 0.240437,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4721,
+              "projected_empty_fraction": 0.652404
+            },
+            {
+              "target_area_px": 544,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        },
+        "candidate": {
+          "silhouette_iou": 0.664247,
+          "boundary_f1_2px": 0.240437,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4721,
+              "projected_empty_fraction": 0.652404
+            },
+            {
+              "target_area_px": 544,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        }
+      },
+      "unused_angle_guard_passed": true,
+      "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_014/comparison.png"
+    },
+    {
+      "object_id": "ring_016",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "b4380447633886bef4407eee86f6794e3f7d4ef0588eacbba1e6ea8a893a3c1b",
+        "top": "60fde6798fdd1611fdc9cc212b42593f31bbd5e956eb3df94e6db1ade3a45454",
+        "lsv": "f02330c4bfc13049ff6754176ba286e2d5c02d4dc696f2bf33f5656597fd8221",
+        "rsv": "94edcad83fb4239cf5fdbe2b78c3adb4a855d3a829f9e8df87ae4b45495d9968"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_017",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "2232e135cf691bca264072da453df1da2775d318f3ef19cdc65e16d902e69f1c",
+        "top": "2a78afe091488ce2bd97a1cc5eb7a5c59dc3a5ab3ce42bac579afe5a8afea6f9",
+        "lsv": "87c3c6e1df0fbf94b55cc05709ced983d08af8fab0c53ceb2c2766a6fc04e1bf",
+        "rsv": "7ab51d764246699937f6cf33803670653a0efd99e31a5922fc3d13c8dbcd1c3f"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_018",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "71fcbd25523dfa78386daf61ba26d851ce60fceebeba24707a2eab1f0d50e90f",
+        "top": "50c9a9e2224e6078c45055fab20ad7760ee7c1436b546762d8767313f05ab6ab",
+        "lsv": "4819497e317deb79e1e8a766424389ac97b671fecea08a725287924d8244fc6e",
+        "rsv": "5f547518d168ba879ee2fa0cada1135a0cda3063ba5bf7ab45b0bc9e6ae69b7b"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_019",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "544a2102b22da44c4ed4b981704cc304b7ef1d6e8263beda4795d103de4f8b39",
+        "top": "0c035c8a9e7aa59fdef1f6772335d39b9314704ce0d7ffc7e1afbbc0b95bdc8a",
+        "lsv": "5414b86fab5cf475d2aa71f690b14910516aff7cfc50a4540584072f7b76d7d1",
+        "rsv": "4883c0a4d85c98e7b658fff3b592ea87c366c68c334de4783467b49b88701fd1"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_021",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "826d1d9db9af599cadc96b5a5aab0615869050dff075403681f4ee917b5226b1",
+        "top": "28e76a5e74ca820bec512da45d8e6dff4b8be10cf7be61bc76110da3fc75fcfb",
+        "lsv": "fde0eb40e6a43e2d12d31c3ed11f8f302ff9585055457c6159405be03344d6b3",
+        "rsv": "4d8d5ef12271c7128933b74fa99b737fe0c5d689ff26326b12e125fae8b2a8ff"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_022",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "60ce3f059d5c687c5154a0cd071f390e9208037be55c02a3a4649de87a47903c",
+        "top": "bd16e6a90f52a42c9826f88f3b864e93fd0b9922679094fb3409daa57db9b79e",
+        "lsv": "ab6513dce3f85be19744933e1ca066103e417a72bf222121cd712d739895ba5a",
+        "rsv": "79b360d29af0ef73b7b042710411cb3871a1114ce9281be922c0eb81acb7964e"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_024",
+      "split": "train",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "8ceabe5494876db84d92e10c892e831aea05b5e205cf10380d8912db095c7e11",
+        "top": "1682aa18f58a5f1df624b2e944b48e640da5b3fc308a28cdb1d6aea335390d33",
+        "lsv": "610b8c4a36be2d388819e06cb132584be506ac1881cf85c91b9cd5f8c99c8e67",
+        "rsv": "c5215c22a973fee6e4a331c1694c0212dc9ab921e18bb9c0d04b8e4ec83497a9"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_004",
+      "split": "val",
+      "candidate_holes": {
+        "left": 1,
+        "right": 1
+      },
+      "matches": [],
+      "pair_diagnostics": [
+        {
+          "left_center_grid_xy": [
+            84.34693877551021,
+            63.40816326530612
+          ],
+          "right_center_mirrored_grid_xy": [
+            83.0,
+            63.5
+          ],
+          "center_distance_grid_px": 1.350065943134697,
+          "registered_shape_iou": 0.32653061224489793,
+          "within_center_distance": true,
+          "passes_shape_overlap": false
+        }
+      ],
+      "source_image_hashes": {
+        "front": "028fc8d1e7eea4a4d3ed507a4fb9a9dc78b5a94a7c863a91639d5e6dc95c3e30",
+        "top": "ddf4c248bf394d310d51de018d8b71d20f8d62f68f3aeb85842ebcd32ff18612",
+        "lsv": "1316e5e81c1747778ada5691c9b5a30ed84e6855f2adfd089f41ecae5338bad7",
+        "rsv": "cb663aee7952a44d9435a18ffb15b7aaff74d83a252e6c820c36ccc6edaa3c0b"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening",
+      "removed_voxels_proposed": 0,
+      "unused_angled_view": {
+        "baseline": {
+          "silhouette_iou": 0.654518,
+          "boundary_f1_2px": 0.203456,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4707,
+              "projected_empty_fraction": 0.82218
+            },
+            {
+              "target_area_px": 21,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.666667
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        },
+        "candidate": {
+          "silhouette_iou": 0.654518,
+          "boundary_f1_2px": 0.203456,
+          "enclosed_openings_largest_first": [
+            {
+              "target_area_px": 4707,
+              "projected_empty_fraction": 0.82218
+            },
+            {
+              "target_area_px": 21,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.666667
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.0
+            },
+            {
+              "target_area_px": 18,
+              "projected_empty_fraction": 0.0
+            }
+          ]
+        }
+      },
+      "unused_angle_guard_passed": true,
+      "preview": "dataset/phase_runs/v1/stl1_side_openings_v1/ring_004/comparison.png"
+    },
+    {
+      "object_id": "ring_012",
+      "split": "val",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "82377caca685fa1911c2bcf714272470def597a3a12ebafd61466804297e4e1f",
+        "top": "f4b5e524aaf776884facee27fb9abb298d5aa8aa3a78f870dd9b3753104b28de",
+        "lsv": "d9d743f1aefdebfc652a4e29c457f28fea6befe343d90c5428f1d75941e5f594",
+        "rsv": "4f77a49c13789c84e7cd1dc06845037002c4355f087990181e607bc48f9226d0"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    },
+    {
+      "object_id": "ring_020",
+      "split": "val",
+      "candidate_holes": {
+        "left": 0,
+        "right": 0
+      },
+      "matches": [],
+      "pair_diagnostics": [],
+      "source_image_hashes": {
+        "front": "a52aa4043b16b2077c31baba17396b85342c4518a2dafb919f51e8c3d7bafc3c",
+        "top": "f8cb2a537fe9dbcafa47a3d0c596979ed65e8e32ba2e4a2d4de8a0d61fad4113",
+        "lsv": "db4524303a1188ef0ed7f08eeacbf05b84a9b3674fd1719b44b7e985f39da057",
+        "rsv": "7abe0b0492e33b90aaa5d97e62e6ed1013d56f6ea356843b969c8dd59d503a99"
+      },
+      "matched_pixels": 0,
+      "baseline_filled_pixels": 0,
+      "decision": "no_matched_opening"
+    }
+  ]
+}
