@@ -1,0 +1,56 @@
+{
+  "object_id": "ring_003",
+  "split": "train",
+  "frozen_decision": "passes_source_structure_checks",
+  "source_image_hashes": {
+    "front": "b458e11bddf23f799656d138080a3b458b339137db3de5ba432555335e7272af",
+    "top": "4253b9d67c2a28db8355167945f0906b3880b4dfeda9a5ed74c72e8482192e74",
+    "lsv": "a68acdf43070bd481feaf691e7cdc36dce646466a7695658dbfbdd4c6608d846",
+    "rsv": "115d336e8cf2ef1e5bcb075f8d9dee22a8aa4059d32fa2bbb75e3be3dad7b2a8"
+  },
+  "per_resolution": [
+    {
+      "grid_size": 128,
+      "left_area_px": 176,
+      "right_area_px": 152,
+      "smaller_to_larger_opening_area": 0.8636363636363636,
+      "smaller_to_larger_whole_outline_area": 0.9392735527809307,
+      "center_gap_px": 2.106327932195594,
+      "iou_before_center_alignment": 0.7446808510638298,
+      "iou_after_center_alignment": 0.8531073446327684,
+      "iou_after_center_and_area_alignment_diagnostic_only": 0.8153846153846154,
+      "smaller_centered_mask_covered_fraction": 0.993421052631579
+    },
+    {
+      "grid_size": 256,
+      "left_area_px": 761,
+      "right_area_px": 643,
+      "smaller_to_larger_opening_area": 0.8449408672798949,
+      "smaller_to_larger_whole_outline_area": 0.9416072974232639,
+      "center_gap_px": 4.648356361715808,
+      "iou_before_center_alignment": 0.7311960542540074,
+      "iou_after_center_alignment": 0.8352941176470589,
+      "iou_after_center_and_area_alignment_diagnostic_only": 0.8704156479217604,
+      "smaller_centered_mask_covered_fraction": 0.9937791601866252
+    },
+    {
+      "grid_size": 512,
+      "left_area_px": 3231,
+      "right_area_px": 2625,
+      "smaller_to_larger_opening_area": 0.8124419684308264,
+      "smaller_to_larger_whole_outline_area": 0.9468372884101401,
+      "center_gap_px": 10.301230240369405,
+      "iou_before_center_alignment": 0.7092819614711033,
+      "iou_after_center_alignment": 0.8096415327564895,
+      "iou_after_center_and_area_alignment_diagnostic_only": 0.8883680046879578,
+      "smaller_centered_mask_covered_fraction": 0.9980952380952381
+    }
+  ],
+  "frozen_frame_hull_evidence": {
+    "common_observed_open_pixels": 140,
+    "common_pixels_filled_in_hull": 0,
+    "left_only_open_pixels": 36,
+    "right_only_open_pixels": 12
+  },
+  "preview": "dataset/phase_runs/v1/stl1_side_opening_diagnostics_v1/ring_003/comparison.png"
+}
