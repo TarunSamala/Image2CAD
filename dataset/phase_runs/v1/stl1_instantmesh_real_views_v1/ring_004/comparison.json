@@ -1,0 +1,191 @@
+{
+  "object_id": "ring_004",
+  "split": "val",
+  "input_view_count": {
+    "instantmesh": 4,
+    "visual_hull": 4
+  },
+  "evaluation_camera": {
+    "azimuth": 60,
+    "elevation": 40
+  },
+  "candidate_sha256": "6a68f1679cb921f0ed6eb53877c98f4423d151126938fd4c5fcbb04f465c71f9",
+  "angled_reference_sha256": "30753c14902b55caaf5216bd42c4e3fbc2213b93ac104627c39facb50d03dd4f",
+  "instantmesh_alignment": {
+    "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+    "iterations": 23,
+    "mean_distance_history": [
+      0.03207503,
+      0.03163944,
+      0.03145917,
+      0.03137644,
+      0.03133506,
+      0.03130121,
+      0.03127859,
+      0.03126237,
+      0.03124497,
+      0.03122968,
+      0.03121693,
+      0.03120675,
+      0.03119594,
+      0.03118798,
+      0.03118298,
+      0.03117902,
+      0.03117686,
+      0.03117589,
+      0.03117516,
+      0.03117491,
+      0.03117458,
+      0.0311742,
+      0.03117422
+    ],
+    "rotation_source_to_target": [
+      [
+        0.9996031604,
+        -0.0088096089,
+        -0.0267565401
+      ],
+      [
+        0.0082468631,
+        0.9997439872,
+        -0.0210701045
+      ],
+      [
+        0.0269353095,
+        0.0208410855,
+        0.9994199009
+      ]
+    ],
+    "source_center": [
+      -0.0007213285857235463,
+      0.014187677042671154,
+      -0.009558103097464965
+    ],
+    "source_extent": 1.6355615726944346,
+    "normalized_translation": [
+      -0.014092661744303523,
+      -0.020533141842324024,
+      0.00873671708805922
+    ]
+  },
+  "alignment_reference": "dataset/phase_runs/v1/stl1_four_view_holdout_v1/ring_004/four_view_proposal.obj",
+  "paired_obj": {
+    "path": "dataset/STL-1/Ring 4/R4.obj",
+    "role": "secondary generated comparison mesh"
+  },
+  "metrics": {
+    "visual_hull": {
+      "angled": {
+        "silhouette_iou": 0.654518,
+        "boundary_f1_2px": 0.203456,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.82218
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.666667
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "faces": 68800,
+      "head_side_iou": 0.709596,
+      "shank_side_iou": 0.543341,
+      "watertight": true,
+      "connected_bodies": 1,
+      "paired_obj_agreement": {
+        "chamfer_l1_normalized": 0.04643931,
+        "predicted_to_target_mean": 0.02407188,
+        "target_to_predicted_mean": 0.02236742,
+        "hausdorff_95_normalized": 0.06064447,
+        "surface_f_scores": {
+          "1pct": {
+            "precision": 0.236,
+            "recall": 0.22375,
+            "f_score": 0.229712
+          },
+          "2pct": {
+            "precision": 0.5414,
+            "recall": 0.5329,
+            "f_score": 0.537116
+          },
+          "5pct": {
+            "precision": 0.8959,
+            "recall": 0.9438,
+            "f_score": 0.919226
+          }
+        }
+      }
+    },
+    "instantmesh": {
+      "angled": {
+        "silhouette_iou": 0.564629,
+        "boundary_f1_2px": 0.179414,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.625027
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "faces": 90228,
+      "head_side_iou": 0.802652,
+      "shank_side_iou": 0.152613,
+      "watertight": true,
+      "connected_bodies": 8,
+      "paired_obj_agreement": {
+        "chamfer_l1_normalized": 0.09415322,
+        "predicted_to_target_mean": 0.05268457,
+        "target_to_predicted_mean": 0.04146865,
+        "hausdorff_95_normalized": 0.17155868,
+        "surface_f_scores": {
+          "1pct": {
+            "precision": 0.1926,
+            "recall": 0.1703,
+            "f_score": 0.180765
+          },
+          "2pct": {
+            "precision": 0.3346,
+            "recall": 0.36315,
+            "f_score": 0.348291
+          },
+          "5pct": {
+            "precision": 0.62135,
+            "recall": 0.746,
+            "f_score": 0.677993
+          }
+        }
+      }
+    }
+  },
+  "preview": "dataset/phase_runs/v1/stl1_instantmesh_real_views_v1/ring_004/shape_comparison.png"
+}
