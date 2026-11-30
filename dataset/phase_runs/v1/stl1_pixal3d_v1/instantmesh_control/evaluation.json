@@ -1,0 +1,152 @@
+{
+  "frozen_benchmark_sha256": "bfc562128369e7d1acea20578fb2b961da18352ffa621f27a1e6e3dcbc2ce754",
+  "side_opening_report_sha256": "6c2538547538022b6cc0fdddd434d0360e68a2d15349e8dd466124e2b74c1b2c",
+  "camera": {
+    "azimuth": 60,
+    "elevation": 40
+  },
+  "min_angled_iou_per_ring": 0.85,
+  "required": 3,
+  "scored": 1,
+  "passed": 0,
+  "cohort_passes": false,
+  "objects": [
+    {
+      "object_id": "ring_004",
+      "candidate_mesh_sha256": "d450508ba6559881b40ae492ae64e9cbcafe1d5c821cb30c7c1e99be6795ae63",
+      "alignment": {
+        "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+        "iterations": 20,
+        "mean_distance_history": [
+          0.03207468,
+          0.03163928,
+          0.03145933,
+          0.0313767,
+          0.03133546,
+          0.03130166,
+          0.03127931,
+          0.03126282,
+          0.03124537,
+          0.0312302,
+          0.03121727,
+          0.03120663,
+          0.03119577,
+          0.03118791,
+          0.03118324,
+          0.03117944,
+          0.03117686,
+          0.03117551,
+          0.03117493,
+          0.03117486
+        ],
+        "rotation_source_to_target": [
+          [
+            0.9996685363,
+            -0.0088708992,
+            -0.0241686701
+          ],
+          [
+            0.0083832774,
+            0.9997607523,
+            -0.0202029389
+          ],
+          [
+            0.024342106,
+            0.0199936297,
+            0.9995037352
+          ]
+        ],
+        "source_center": [
+          0.12927867027587267,
+          -0.2558123222845841,
+          0.3804418977918906
+        ],
+        "source_extent": 1.6355615693392287,
+        "normalized_translation": [
+          -0.013830960131977278,
+          -0.020472167217193606,
+          0.008390475761552713
+        ]
+      },
+      "baseline_angled": {
+        "silhouette_iou": 0.654518,
+        "boundary_f1_2px": 0.203456,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.82218
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.666667
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "candidate_angled": {
+        "silhouette_iou": 0.477059,
+        "boundary_f1_2px": 0.123991,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.702783
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "structure": {
+        "eligible_for_next_geometry_review": false,
+        "checks": {
+          "watertight": true,
+          "consistent_winding": true,
+          "single_connected_body": false,
+          "finger_opening_visible_and_preserved": false,
+          "top_silhouette_preserved": false,
+          "confirmed_side_opening_preserved": false
+        },
+        "connected_bodies": 8,
+        "top_silhouette_iou": 0.393172,
+        "largest_top_opening": {
+          "target_area_px": 16554,
+          "projected_empty_fraction": 0.708288
+        },
+        "side_opening": {
+          "status": "blocked",
+          "confirmed_rays": 16,
+          "confirmed_rays_blocked": 9,
+          "disputed_rays": 33,
+          "disputed_rays_open": 17
+        }
+      },
+      "preview": "dataset/phase_runs/v1/stl1_pixal3d_v1/instantmesh_control/ring_004_comparison.png",
+      "passes_visual_gate": false
+    }
+  ],
+  "candidate_input_provenance": "external import; inspect provider run records before promotion"
+}
