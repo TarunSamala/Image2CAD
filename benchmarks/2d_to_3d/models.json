@@ -203,6 +203,22 @@
       "limitations": "Official implementation requires at least 24 GB NVIDIA VRAM."
     },
     {
+      "id": "pixal3d",
+      "name": "Pixal3D",
+      "official_repo": "https://github.com/TencentARC/Pixal3D",
+      "official_weights": "https://huggingface.co/TencentARC/Pixal3D",
+      "license": "MIT code and model card; review auxiliary models and CUDA dependencies",
+      "license_class": "mixed",
+      "license_review_required": true,
+      "input_modes": ["single_image", "posed_multi_view"],
+      "output_types": ["mesh", "pbr_material"],
+      "min_vram_gb": null,
+      "cpu_supported": false,
+      "adapter": "external_import",
+      "role": "Pixel-aligned multi-view ring benchmark",
+      "limitations": "Official Pixal3D builds on the TRELLIS.2 CUDA stack. Low-VRAM mode has no verified 4 GB floor. Posed views require matching alpha masks and framing."
+    },
+    {
       "id": "hunyuan3d_2_mv",
       "name": "Hunyuan3D-2mv",
       "official_repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
