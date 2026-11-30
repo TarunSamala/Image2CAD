@@ -1,0 +1,37 @@
+{
+  "scope": "Visual review of the frozen prepared views for the central head relief test",
+  "decision": "insufficient_confirmed_cross_view_landmarks_for_central_relief_with_iso_reserved",
+  "objects": [
+    {
+      "object_id": "ring_005",
+      "split": "train",
+      "prepared_image_sha256": {
+        "front": "152c537f2fcdd1040cb1e0a9da4f9910c78d8c9c243b4c5cea20c64750cdacc5",
+        "lsv": "1a39c4de508699a360e2ecad3cebcb991053a649931e41db6a865ea99b88ba2f",
+        "rsv": "ddf423a2989b2282c9d1ced53c490b426bf2115835e6276ad850677f9043de52",
+        "top": "ce94eaf047d6d314a077263bb06827e17d449df10b9a53378a122a72ebff3e0f",
+        "iso": "bc40926663acf1a326557f13913b9e4972d2b21c48d7bbe6246225fe402785df"
+      },
+      "front": "Facial features, crown and central lotus are distinguishable.",
+      "left_right": "The round shoulder sockets are recognizable. The central ornament is foreshortened and its interior face landmarks cannot be assigned confidently.",
+      "top": "The shank opening and the head perimeter are visible.",
+      "iso": "Parts of the central ornament are recognizable, and this view is reserved for evaluation."
+    },
+    {
+      "object_id": "ring_004",
+      "split": "val",
+      "prepared_image_sha256": {
+        "front": "028fc8d1e7eea4a4d3ed507a4fb9a9dc78b5a94a7c863a91639d5e6dc95c3e30",
+        "lsv": "1316e5e81c1747778ada5691c9b5a30ed84e6855f2adfd089f41ecae5338bad7",
+        "rsv": "cb663aee7952a44d9435a18ffb15b7aaff74d83a252e6c820c36ccc6edaa3c0b",
+        "top": "ddf4c248bf394d310d51de018d8b71d20f8d62f68f3aeb85842ebcd32ff18612",
+        "iso": "30753c14902b55caaf5216bd42c4e3fbc2213b93ac104627c39facb50d03dd4f"
+      },
+      "front": "Facial features, crown and the perforated frame are distinguishable.",
+      "left_right": "The almond-shaped openings and scroll edges are visible, but the same central facial landmarks cannot be assigned confidently.",
+      "top": "The shank and the back/profile of the head are visible.",
+      "iso": "Some central head detail is recognizable, and this view is reserved for evaluation."
+    }
+  ],
+  "claim_boundary": "This is an image-content review, not a statement that the features are physically invisible or that no valid cross-view matches exist."
+}
