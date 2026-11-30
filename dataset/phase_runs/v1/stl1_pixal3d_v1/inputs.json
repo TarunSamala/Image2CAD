@@ -1,0 +1,71 @@
+{
+  "camera_kind": "axis-based hypotheses",
+  "objects": [
+    {
+      "object_id": "ring_004",
+      "transforms_sha256": "d7efb08a567fb721ada59124cf0839ccda3a3b05f074a930b1f909530a9965e2",
+      "inputs": {
+        "front": {
+          "source_sha256": "028fc8d1e7eea4a4d3ed507a4fb9a9dc78b5a94a7c863a91639d5e6dc95c3e30",
+          "input_sha256": "8c6f3bcdbb9b1c23146d00f0a70a96bc43fc8e377a0d4f3320db258218946dc8"
+        },
+        "top": {
+          "source_sha256": "ddf4c248bf394d310d51de018d8b71d20f8d62f68f3aeb85842ebcd32ff18612",
+          "input_sha256": "a4f77c08da449fcd7d3d7ce73cf7eaaf70a96ae9aa7d698a2f337bb36b8a700a"
+        },
+        "lsv": {
+          "source_sha256": "1316e5e81c1747778ada5691c9b5a30ed84e6855f2adfd089f41ecae5338bad7",
+          "input_sha256": "b5b0660e1f3a9fbf04617ce5e48118554854b5d5223a82d1b269394dc53c22be"
+        },
+        "rsv": {
+          "source_sha256": "cb663aee7952a44d9435a18ffb15b7aaff74d83a252e6c820c36ccc6edaa3c0b",
+          "input_sha256": "6d14d39a4972d7145556e2f970524d295af42feab765b1aa40423ace5ea7c648"
+        }
+      }
+    },
+    {
+      "object_id": "ring_012",
+      "transforms_sha256": "d7efb08a567fb721ada59124cf0839ccda3a3b05f074a930b1f909530a9965e2",
+      "inputs": {
+        "front": {
+          "source_sha256": "82377caca685fa1911c2bcf714272470def597a3a12ebafd61466804297e4e1f",
+          "input_sha256": "8ffa8a610fbd28f4aaf1667d20c6f8e05ca9732d700988815e2dba5f4d55549e"
+        },
+        "top": {
+          "source_sha256": "f4b5e524aaf776884facee27fb9abb298d5aa8aa3a78f870dd9b3753104b28de",
+          "input_sha256": "2e5257b5996caaae225b1b1a4d4abee5f1e9b84c000b0dd45f967194cf3adbd8"
+        },
+        "lsv": {
+          "source_sha256": "d9d743f1aefdebfc652a4e29c457f28fea6befe343d90c5428f1d75941e5f594",
+          "input_sha256": "44c79f137beeea1034c276564cefbfa5b45bdde482ac60e9d51aff6fbbe65f01"
+        },
+        "rsv": {
+          "source_sha256": "4f77a49c13789c84e7cd1dc06845037002c4355f087990181e607bc48f9226d0",
+          "input_sha256": "be4b92169ee9749dfa0e8dd278767c569e7c939ffab40a462cd85f08570bfb12"
+        }
+      }
+    },
+    {
+      "object_id": "ring_020",
+      "transforms_sha256": "d7efb08a567fb721ada59124cf0839ccda3a3b05f074a930b1f909530a9965e2",
+      "inputs": {
+        "front": {
+          "source_sha256": "a52aa4043b16b2077c31baba17396b85342c4518a2dafb919f51e8c3d7bafc3c",
+          "input_sha256": "60ca6289a2f1f377ff6525da436f428969e4a18b699ae7303abba7dfb31c16e9"
+        },
+        "top": {
+          "source_sha256": "f8cb2a537fe9dbcafa47a3d0c596979ed65e8e32ba2e4a2d4de8a0d61fad4113",
+          "input_sha256": "43757ef88282004285fb28bce95ddaaad86ca83bd58d2d141fc1efceb5109cd3"
+        },
+        "lsv": {
+          "source_sha256": "db4524303a1188ef0ed7f08eeacbf05b84a9b3674fd1719b44b7e985f39da057",
+          "input_sha256": "b035cd0406d6007afdea4ace47ac889f7438f27c76eefba1a06ae438441c2f67"
+        },
+        "rsv": {
+          "source_sha256": "7abe0b0492e33b90aaa5d97e62e6ed1013d56f6ea356843b969c8dd59d503a99",
+          "input_sha256": "163ce12bacad84ba054349d4cb9c3b74ac72df36fb0062ce7c09ad2a7aa05e3e"
+        }
+      }
+    }
+  ]
+}
