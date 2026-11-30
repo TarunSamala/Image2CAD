@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+from itertools import product
 import json
 from pathlib import Path
 
@@ -30,11 +32,91 @@ from pipeline.validate_phase3_2 import _basis_camera, _clean_render
 
 
 OUTPUT = Path("dataset/phase_runs/v1/stl1_hunyuan_front_patch_v1")
+ALIGNED_OUTPUT = Path("dataset/phase_runs/v1/stl1_hunyuan_head_alignment_v1")
 MAX_CUT_FRACTION = 0.12
 MINIMUM_AXIS_OVERLAP = 0.98
 MINIMUM_OPENING_RETAINED = 0.99
 STRENGTHS = (1.0, 0.65, 0.35, 0.15)
 AXES = {"front": (0, -1, 0), "top": (0, 0, 1), "left": (-1, 0, 0), "right": (1, 0, 0)}
+ALIGNMENT_SCALES = (0.94, 1.0, 1.06)
+ALIGNMENT_SHIFTS = (-6, -3, 0, 3, 6)
+MINIMUM_ALIGNMENT_GAIN = 0.005
+MAXIMUM_VIEW_LOSS = 0.02
+
+
+def _local_head_alignment(donor, volume, image_grids, voxel_scale):
+    """Refit the donor in the shared grid using the front and side head outlines."""
+    size = volume.shape[0]
+    occupied_y = np.flatnonzero(volume.any(axis=(0, 2)))
+    start = int(np.ceil(occupied_y[-1] - FRONT_AXIS_FRACTION * (occupied_y[-1] - occupied_y[0])))
+    center = np.array([(size - 1) / 2, occupied_y[-1], (size - 1) / 2])
+    grid = np.asarray(donor.vertices) * [1, -1, -1] / voxel_scale + (size - 1) / 2
+
+    def raster(points):
+        mask = np.zeros((size, size), dtype=np.uint8)
+        polygons = np.rint(points[donor.faces]).astype(np.int32)
+        for polygon in polygons:
+            cv2.fillConvexPoly(mask, polygon, 1)
+        return mask
+
+    front_source = raster(grid[:, [0, 2]])
+    side_source = raster(grid[:, [1, 2]])
+    front_target = image_grids["front"] & volume[:, start:, :].any(axis=1)
+    # Both side observations refer to the same volume after mirroring the right view.
+    left_target = image_grids["lsv"][:, start:]
+    right_target = np.fliplr(image_grids["rsv"])[:, start:]
+
+    def warp(image, scale, tx, tz, anchor):
+        transform = np.array([
+            [scale, 0, tx + (1 - scale) * anchor],
+            [0, scale, tz + (1 - scale) * center[2]],
+        ])
+        return cv2.warpAffine(image, transform, (size, size), flags=cv2.INTER_NEAREST) > 0
+
+    def score(front, side):
+        return {"front": _binary_iou(front_target, front),
+                "left": _binary_iou(left_target, side[:, start:]),
+                "right": _binary_iou(right_target, side[:, start:])}
+
+    def objective(values):
+        return 0.5 * values["front"] + 0.25 * (values["left"] + values["right"])
+
+    before = score(front_source > 0, side_source > 0)
+    best = object_score = objective(before)
+    selected = (1.0, 0, 0, 0)
+    tested = 0
+    for scale in ALIGNMENT_SCALES:
+        front_masks = {(x, z): warp(front_source, scale, x, z, center[0])
+                       for x, z in product(ALIGNMENT_SHIFTS, repeat=2)}
+        side_masks = {(y, z): warp(side_source, scale, y, z, center[1])
+                      for y, z in product(ALIGNMENT_SHIFTS, repeat=2)}
+        for x, y, z in product(ALIGNMENT_SHIFTS, repeat=3):
+            tested += 1
+            values = score(front_masks[x, z], side_masks[y, z])
+            if any(values[view] < before[view] - MAXIMUM_VIEW_LOSS for view in before):
+                continue
+            value = objective(values)
+            if value > best:
+                selected, best = (scale, x, y, z), value
+    scale, x, y, z = selected
+    applied = False
+    after = before
+    # Confirm the raster search with actual triangle projections before moving the donor.
+    if best - object_score >= MINIMUM_ALIGNMENT_GAIN:
+        transformed = (grid - center) * scale + center + [x, y, z]
+        rerendered = score(raster(transformed[:, [0, 2]]) > 0, raster(transformed[:, [1, 2]]) > 0)
+        if (objective(rerendered) - object_score >= MINIMUM_ALIGNMENT_GAIN
+                and all(rerendered[view] >= before[view] - MAXIMUM_VIEW_LOSS for view in before)):
+            donor = donor.copy()
+            donor.vertices = (transformed - (size - 1) / 2) * [1, -1, -1] * voxel_scale
+            after, applied = rerendered, True
+    return donor, {
+        "method": "bounded shared-grid transform fit against three source head silhouettes",
+        "candidates_scored": tested, "tested_scale": scale, "tested_translation_grid_xyz": [x, y, z],
+        "applied": applied, "before_iou": before, "after_iou": after,
+        "before_objective": object_score, "after_objective": objective(after),
+        "minimum_objective_gain": MINIMUM_ALIGNMENT_GAIN, "maximum_per_view_loss": MAXIMUM_VIEW_LOSS,
+    }
 
 
 def _patch_depth(volume, donor, base, voxel_scale):
@@ -123,7 +205,8 @@ def _pick_patch(base, volume, outer, cut, voxel_scale):
     return base, trials
 
 
-def run():
+def run(local_alignment=False):
+    destination = ALIGNED_OUTPUT if local_alignment else OUTPUT
     archive = json.loads((HULL_ROOT / "report.json").read_text(encoding="utf-8"))
     rows = {row["object_id"]: row for row in archive["objects"]}
     prepared = {row["object_id"]: row for row in _manifest(Path("dataset/prepared_v1"))}
@@ -144,7 +227,7 @@ def run():
             if _sha256(path) != source["sha256"]:
                 raise ValueError(f"Baseline image changed for {object_id}/{view}")
             masks[view] = _foreground_mask(path)[0]
-        volume, _, fit, _ = _fit_volume(masks, record["resolution"])
+        volume, _, fit, grids = _fit_volume(masks, record["resolution"])
         if fit["selected_projection_iou"] != record["fit"]["selected_projection_iou"]:
             raise ValueError(f"Hull reproduction differs for {object_id}")
         grid_hull = _mesh_from_volume(volume, nominal_size_mm=50.0)
@@ -157,9 +240,12 @@ def run():
         indices = np.argwhere(volume)
         voxel_scale = 50.0 / (np.ptp(indices, axis=0).max() + 1)
         donor, donor_hash = _candidate(HUNYUAN_ROOT / object_id, "hunyuan", base, parent)
+        alignment = None
+        if local_alignment:
+            donor, alignment = _local_head_alignment(donor, volume, grids, voxel_scale)
         outer, cut, support = _patch_depth(volume, donor, base, voxel_scale)
         candidate, trials = _pick_patch(base, volume, outer, cut, voxel_scale)
-        output = OUTPUT / object_id
+        output = destination / object_id
         output.mkdir(parents=True, exist_ok=True)
         export = output / "front_patch_candidate.obj"
         original_frame = candidate.copy()
@@ -206,6 +292,7 @@ def run():
         proxy_scores = _compare_head_surfaces(base, reread, _load_mesh(proxies[0]))
         result = {
             "object_id": object_id, "split": row["split"], "cut_support": support, "trials": trials,
+            "local_head_alignment": alignment,
             "patch_admitted_by_source_guards": candidate is not base,
             "angled": scores, "paired_obj_head": proxy_scores,
             "source_top_screen": {"hull": top_hull, "front_patch": top_patch},
@@ -213,12 +300,24 @@ def run():
             "proxy_sha256": _sha256(proxies[0]), "angled_reference_sha256": row["iso_sha256"],
             "mesh": str(export), "mesh_sha256": _sha256(export), "preview": str(preview),
         }
+        if local_alignment:
+            comparison_path = OUTPUT / object_id / "report.json"
+            prior = json.loads(comparison_path.read_text(encoding="utf-8"))
+            for key in ("baseline_sha256", "donor_sha256", "proxy_sha256", "angled_reference_sha256"):
+                if result[key] != prior[key]:
+                    raise ValueError(f"Comparison inputs changed for {object_id}: {key}")
+            result["global_alignment_control"] = {
+                "report": str(comparison_path),
+                "patch_admitted_by_source_guards": prior["patch_admitted_by_source_guards"],
+                "angled_iou": prior["angled"]["front_patch"]["silhouette_iou"],
+                "head_surface_f_score_1pct": prior["paired_obj_head"]["relief_candidate"]["surface_f_scores"]["1pct"]["f_score"],
+            }
         _write_json(output / "report.json", result)
         results.append(result)
         print(object_id, trials[-1]["strength"], trials[-1]["passed"], scores["front_patch"]["silhouette_iou"], flush=True)
-    _write_json(OUTPUT / "report.json", {
+    _write_json(destination / "report.json", {
         "method": "cut only within the supported front cap, then extract a new surface from a scalar field",
-        "settings": {"max_cut_fraction": MAX_CUT_FRACTION, "strengths": STRENGTHS,
+        "settings": {"local_head_alignment": local_alignment, "max_cut_fraction": MAX_CUT_FRACTION, "strengths": STRENGTHS,
                      "minimum_axis_overlap": MINIMUM_AXIS_OVERLAP, "minimum_opening_retained": MINIMUM_OPENING_RETAINED},
         "limits": ["Donor alignment and cameras are approximate.",
                    "Euler, connectivity and opening checks do not certify absence of intersections.",
@@ -228,4 +327,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-alignment", action="store_true")
+    run(local_alignment=parser.parse_args().local_alignment)
