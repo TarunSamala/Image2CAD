@@ -1,4 +1,4 @@
-"""Screen pilot meshes against the top image and basic structure checks."""
+"""Screen pilot meshes against image openings and basic structure checks."""
 
 from __future__ import annotations
 
@@ -12,8 +12,12 @@ from trimesh.sample import sample_surface
 from pipeline.benchmark_stl1_four_view_holdout import (
     OUTPUT as HULL_ROOT, _load_upright, _normalize_mask, _opening_metrics,
 )
+from pipeline.build_stl1_side_opening_evidence import (
+    BOTH, LEFT_ONLY, OUTPUT as SIDE_ROOT, RIGHT_ONLY, measure_side_rays,
+)
 from pipeline.pilot_stl1_hunyuan import OBJECTS, OUTPUT as HUNYUAN_ROOT
 from pipeline.pilot_stl1_hunyuan_relief_transfer import FRAME, _project_fixed
+from pipeline.pilot_stl1_instantmesh_real_views import OUTPUT as INSTANTMESH_ROOT
 from pipeline.pilot_stl1_triposr import OUTPUT as TRIPOSR_ROOT
 from pipeline.reconstruct_dataset_phase3 import _cell, _error_overlay, _manifest, _read
 from pipeline.refine_phase3_1 import _jewelry_transform
@@ -66,10 +70,53 @@ def _screen(mesh, target, projection, minimum_open_fraction, minimum_top_iou):
     }
 
 
+def _side_labels(evidence, generation, base_hash):
+    if evidence is None:
+        return None
+    source_hashes = {view: _sha256(Path(source["path"])) for view, source in generation["source_images"].items()}
+    if (evidence["hull_sha256"] != base_hash or evidence["source_hashes"] != source_hashes
+            or evidence["grid_size"] != generation["resolution"]):
+        raise ValueError(f"Stale side opening evidence: {evidence['object_id']}")
+    if evidence["confirmed_pixels"] == evidence["disputed_pixels"] == 0:
+        return None
+    path = Path(evidence["label_image"])
+    if _sha256(path) != evidence["label_sha256"]:
+        raise ValueError(f"Side opening labels changed: {path}")
+    labels = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    size = evidence["grid_size"]
+    if (labels is None or labels.shape != (size, size)
+            or not np.isin(labels, (0, LEFT_ONLY, RIGHT_ONLY, BOTH)).all()
+            or (labels == BOTH).sum() != evidence["confirmed_pixels"]
+            or np.isin(labels, (LEFT_ONLY, RIGHT_ONLY)).sum() != evidence["disputed_pixels"]):
+        raise ValueError(f"Invalid side opening labels: {path}")
+    return labels
+
+
+def _screen_side(score, mesh, evidence, labels):
+    if evidence is None:
+        score["side_opening"] = {"status": "not_available"}
+        return
+    if labels is None:
+        score["side_opening"] = {"status": "no_aperture_evidence"}
+        return
+    measurements = measure_side_rays(mesh, labels, evidence["voxel_scale_display_units"])
+    status = "source_disagreement_only"
+    if measurements["confirmed_rays"]:
+        preserved = measurements["confirmed_rays_blocked"] == 0
+        status = "preserved" if preserved else "blocked"
+        score["checks"]["confirmed_side_opening_preserved"] = preserved
+        score["eligible_for_next_geometry_review"] = all(score["checks"].values())
+    score["side_opening"] = {"status": status, **measurements}
+
+
 def run():
     records = {row["object_id"]: row for row in _manifest(Path("dataset/prepared_v1"))}
     hull = json.loads((HULL_ROOT / "report.json").read_text(encoding="utf-8"))
     baselines = {row["object_id"]: row for row in hull["objects"]}
+    side_report = SIDE_ROOT / "report.json"
+    side_evidence = None
+    if side_report.is_file():
+        side_evidence = {row["object_id"]: row for row in json.loads(side_report.read_text(encoding="utf-8"))["objects"]}
     camera = _basis_camera("top", (0, 0, 1))
     rows, panels = [], []
     for object_id in OBJECTS:
@@ -82,11 +129,14 @@ def run():
         if (top_hash != generation["source_images"]["top"]["sha256"]
                 or base_hash != generation["proposal"]["sha256"]):
             raise ValueError(f"Baseline inputs changed for {object_id}")
+        evidence = side_evidence[object_id] if side_evidence is not None else None
+        labels = _side_labels(evidence, generation, base_hash)
         base = _load_upright(base_path)
         target = _normalize_mask(_foreground_mask(top_path)[0])
         transform = _jewelry_transform(base, camera, FRAME)
         baseline_projection = _project_fixed(base, camera, transform)
         baseline_screen = _screen(base, target, baseline_projection, MINIMUM_OPEN_FRACTION, MINIMUM_TOP_IOU)
+        _screen_side(baseline_screen, base, evidence, labels)
         opening = baseline_screen["largest_top_opening"]
         minimum = max(MINIMUM_OPEN_FRACTION, opening["projected_empty_fraction"] - MAXIMUM_OPEN_FRACTION_LOSS) if opening else MINIMUM_OPEN_FRACTION
         minimum_top_iou = max(MINIMUM_TOP_IOU, baseline_screen["top_silhouette_iou"] - MAXIMUM_TOP_IOU_LOSS)
@@ -99,6 +149,7 @@ def run():
             ("hunyuan_front", HUNYUAN_ROOT / object_id / "front-only", "hunyuan"),
             ("hunyuan_three", HUNYUAN_ROOT / object_id, "hunyuan"),
             ("triposr", TRIPOSR_ROOT / object_id, "triposr"),
+            ("instantmesh", INSTANTMESH_ROOT / object_id, "instantmesh"),
         ):
             if not (folder / "comparison.json").is_file():
                 score[label] = {"status": "not_available"}
@@ -107,6 +158,7 @@ def run():
             mesh, digest = _candidate(folder, generator, base, base_path)
             projection = _project_fixed(mesh, camera, transform)
             score[label] = {**_screen(mesh, target, projection, minimum, minimum_top_iou), "mesh_sha256": digest}
+            _screen_side(score[label], mesh, evidence, labels)
             opening = score[label]["largest_top_opening"]
             fraction = "unresolved" if opening is None else f'{opening["projected_empty_fraction"]:.0%} open'
             previews.append(_cell(_error_overlay(target, projection), f"{label.upper()} / {fraction}"))
@@ -120,10 +172,12 @@ def run():
         raise OSError(f"Could not save {preview}")
     _write_json(OUTPUT / "report.json", {
         "method": "common top camera and hull framing; largest enclosed background region from the top input view",
+        "side_opening_evidence": {"path": str(side_report), "sha256": _sha256(side_report)} if side_evidence is not None else None,
         "decision_scope": "provisional geometry screen for these sculptural rings",
         "limits": ["Axis camera and hull alignment are hypotheses.",
                    "This does not check self-intersections, physical dimensions or manufacturing suitability.",
-                   "A largest enclosed silhouette region is a proxy for the finger opening."],
+                   "A largest enclosed silhouette region is a proxy for the finger opening.",
+                   "Side rays use the frozen axis alignment; only overlap of both side observations is a hard check."],
         "settings": {"minimum_open_fraction": MINIMUM_OPEN_FRACTION,
                      "maximum_loss_relative_to_hull": MAXIMUM_OPEN_FRACTION_LOSS,
                      "minimum_top_iou": MINIMUM_TOP_IOU, "maximum_top_iou_loss_relative_to_hull": MAXIMUM_TOP_IOU_LOSS,
