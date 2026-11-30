@@ -1,0 +1,161 @@
+{
+  "object_id": "ring_005",
+  "split": "train",
+  "input_view_count": {
+    "instantmesh": 4,
+    "visual_hull": 4
+  },
+  "evaluation_camera": {
+    "azimuth": 60,
+    "elevation": 40
+  },
+  "candidate_sha256": "ba988dc8fb8e07b22c0a263cf6c3099a30669fcd5bde84bbfe543aff8c867109",
+  "angled_reference_sha256": "bc40926663acf1a326557f13913b9e4972d2b21c48d7bbe6246225fe402785df",
+  "instantmesh_alignment": {
+    "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+    "iterations": 9,
+    "mean_distance_history": [
+      0.02525518,
+      0.02447289,
+      0.024059,
+      0.02384419,
+      0.02373309,
+      0.02367203,
+      0.02364861,
+      0.02364283,
+      0.0236428
+    ],
+    "rotation_source_to_target": [
+      [
+        0.9999420377,
+        0.0100369221,
+        -0.003896346
+      ],
+      [
+        -0.0100409156,
+        0.999949082,
+        -0.0010067268
+      ],
+      [
+        0.0038860432,
+        0.0010457913,
+        0.9999919025
+      ]
+    ],
+    "source_center": [
+      -0.003907119226311595,
+      -0.00046466132373024216,
+      -0.007319598861502352
+    ],
+    "source_extent": 1.6500622614927631,
+    "normalized_translation": [
+      0.0001680383971572071,
+      -0.0205784793393614,
+      0.002231167813284764
+    ]
+  },
+  "alignment_reference": "dataset/phase_runs/v1/stl1_four_view_holdout_v1/ring_005/four_view_proposal.obj",
+  "paired_obj": {
+    "path": "dataset/STL-1/Ring 5/R5.obj",
+    "role": "secondary generated comparison mesh"
+  },
+  "metrics": {
+    "visual_hull": {
+      "angled": {
+        "silhouette_iou": 0.68969,
+        "boundary_f1_2px": 0.238432,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 6001,
+            "projected_empty_fraction": 0.776871
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "faces": 48896,
+      "head_side_iou": 0.826569,
+      "shank_side_iou": 0.481071,
+      "watertight": true,
+      "connected_bodies": 1,
+      "paired_obj_agreement": {
+        "chamfer_l1_normalized": 0.04122096,
+        "predicted_to_target_mean": 0.02097393,
+        "target_to_predicted_mean": 0.02024704,
+        "hausdorff_95_normalized": 0.06827424,
+        "surface_f_scores": {
+          "1pct": {
+            "precision": 0.36635,
+            "recall": 0.29,
+            "f_score": 0.323734
+          },
+          "2pct": {
+            "precision": 0.6464,
+            "recall": 0.5736,
+            "f_score": 0.607828
+          },
+          "5pct": {
+            "precision": 0.921,
+            "recall": 0.95745,
+            "f_score": 0.938871
+          }
+        }
+      }
+    },
+    "instantmesh": {
+      "angled": {
+        "silhouette_iou": 0.53889,
+        "boundary_f1_2px": 0.207584,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 6001,
+            "projected_empty_fraction": 0.8012
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 24,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "faces": 60592,
+      "head_side_iou": 0.766584,
+      "shank_side_iou": 0.175077,
+      "watertight": true,
+      "connected_bodies": 4,
+      "paired_obj_agreement": {
+        "chamfer_l1_normalized": 0.08245362,
+        "predicted_to_target_mean": 0.04421831,
+        "target_to_predicted_mean": 0.03823531,
+        "hausdorff_95_normalized": 0.16893351,
+        "surface_f_scores": {
+          "1pct": {
+            "precision": 0.22525,
+            "recall": 0.15615,
+            "f_score": 0.18444
+          },
+          "2pct": {
+            "precision": 0.43405,
+            "recall": 0.3569,
+            "f_score": 0.391712
+          },
+          "5pct": {
+            "precision": 0.76045,
+            "recall": 0.78805,
+            "f_score": 0.774004
+          }
+        }
+      }
+    }
+  },
+  "preview": "dataset/phase_runs/v1/stl1_instantmesh_real_views_v1/ring_005/shape_comparison.png"
+}

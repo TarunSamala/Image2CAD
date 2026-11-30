@@ -1,0 +1,111 @@
+{
+  "model": "InstantMesh InstantNeRF-base",
+  "source_revision": "08822c52fdc399b93ea00e4fa9e596344ed52ccc",
+  "model_revision": "b785b4ecfb6636ef34a08c748f96f6a5686244d0",
+  "checkpoint_sha256": "bcbfff8be8545f8206110f432afddedfb4311abc1146b843ab2bdb6678f8d9c9",
+  "input_views": [
+    "front",
+    "top",
+    "lsv",
+    "rsv"
+  ],
+  "input_hashes": {
+    "front": "152c537f2fcdd1040cb1e0a9da4f9910c78d8c9c243b4c5cea20c64750cdacc5",
+    "top": "ce94eaf047d6d314a077263bb06827e17d449df10b9a53378a122a72ebff3e0f",
+    "lsv": "1a39c4de508699a360e2ecad3cebcb991053a649931e41db6a865ea99b88ba2f",
+    "rsv": "ddf423a2989b2282c9d1ced53c490b426bf2115835e6276ad850677f9043de52"
+  },
+  "synthetic_view_generation_used": false,
+  "camera_kind": "uncalibrated axis-based perspective approximation",
+  "camera_vectors": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -4.0,
+      -0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.866025447845459,
+      1.866025447845459,
+      0.5,
+      0.5
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      4.0,
+      1.866025447845459,
+      1.866025447845459,
+      0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      -4.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.866025447845459,
+      1.866025447845459,
+      0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      4.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.866025447845459,
+      1.866025447845459,
+      0.5,
+      0.5
+    ]
+  ],
+  "triplane_shape": [
+    1,
+    3,
+    40,
+    64,
+    64
+  ],
+  "density": {
+    "minimum": 2.5887327410600847e-06,
+    "maximum": 1258.7100830078125,
+    "fraction_over_threshold": 0.02488818359375
+  },
+  "resolution": 160,
+  "density_threshold": 10.0,
+  "device": "cuda",
+  "seconds": 2.629,
+  "mesh_sha256": "ba988dc8fb8e07b22c0a263cf6c3099a30669fcd5bde84bbfe543aff8c867109"
+}
