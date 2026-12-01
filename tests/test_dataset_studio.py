@@ -726,6 +726,30 @@ class DatasetStudioApiTest(unittest.TestCase):
         )
         environment.close()
 
+    def test_ring01_fit_page_and_artifact_allowlist(self) -> None:
+        self.assertIn(b'href="/ring01-fit"', self.client.get("/").data)
+        with patch.object(DatasetRepository, "_safe_path", side_effect=AssetNotFoundError("missing")):
+            missing = self.client.get("/ring01-fit")
+        self.assertEqual(missing.status_code, 200)
+        self.assertIn(b"Ring01 fit files are unavailable", missing.data)
+        self.assertEqual(self.client.get("/ring01-fit/assets/unknown.step").status_code, 404)
+
+        page = self.client.get("/ring01-fit")
+        self.assertEqual(page.status_code, 200)
+        fitted_preview = Path("data/ring01_editable_fit_v1/fitted/ring01_parts.obj")
+        if not fitted_preview.is_file():
+            return
+        self.assertIn(b'id="ring-fit-canvas"', page.data)
+        self.assertIn(b"Stone +8%", page.data)
+        self.assertIn(b"these scores are diagnostic", page.data)
+        for variant in ("fitted", "resized"):
+            with self.client.head(f"/ring01-fit/assets/{variant}.obj") as model:
+                self.assertEqual(model.status_code, 200)
+                self.assertGreater(model.content_length, 0)
+            with self.client.head(f"/ring01-fit/assets/ring01-{variant}.step") as step:
+                self.assertEqual(step.status_code, 200)
+                self.assertIn(f"attachment; filename=ring01-{variant}.step", step.headers["Content-Disposition"])
+
     def test_studio_page_exposes_visual_and_metadata_evidence_controls(self) -> None:
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)

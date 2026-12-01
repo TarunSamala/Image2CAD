@@ -21,6 +21,17 @@ from studio.dataset_service import (
 )
 
 
+_RING01_FIT_ASSETS = {
+    "fitted.obj": "data/ring01_editable_fit_v1/fitted/ring01_parts.obj",
+    "resized.obj": "data/ring01_editable_fit_v1/resized/ring01_parts.obj",
+    "ring01-fitted.step": "data/ring01_editable_fit_v1/fitted/ring01_parts.step",
+    "ring01-resized.step": "data/ring01_editable_fit_v1/resized/ring01_parts.step",
+    "reference.png": "data/ring01_reference_images/ring01_angled.png",
+    "fit-comparison.png": "data/ring01_editable_fit_v1/comparison.png",
+    "band-comparison.png": "data/ring01_claw_correspondences_v1/lower_band_check.png",
+}
+
+
 def create_app(repo_root: str | Path | None = None) -> Flask:
     app = Flask(__name__, template_folder="templates", static_folder="static")
     app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
@@ -61,6 +72,35 @@ def create_app(repo_root: str | Path | None = None) -> Flask:
         if not ring01_source.is_file():
             raise AssetNotFoundError("The original Ring01 upload is unavailable")
         return send_file(ring01_source, as_attachment=True, download_name="ring01-original.stl", conditional=True)
+
+    @app.get("/ring01-fit")
+    def ring01_fit():
+        try:
+            for path in _RING01_FIT_ASSETS.values():
+                repository._safe_path(path)
+            fit = repository._read_json(repository._safe_path("data/ring01_editable_fit_v1/report.json"))
+            camera = repository._read_json(repository._safe_path("data/ring01_claw_correspondences_v1/report.json"))
+            checks = camera["results"]["current_cad_cap_positions"]["lower_exterior_checks_for_compatible_cameras"]
+            representative = max(checks, key=lambda row: row["exterior_iou_below_claws"])
+            fit_status = {
+                "band_iou": representative["exterior_iou_below_claws"],
+                "ring_iou": representative["whole_unchanged_cad_iou_diagnostic"],
+                "target_iou": fit["fixed_camera_assessment"]["angled_iou_gate"],
+                "resize_percent": round((fit["resize"]["stone_diameter_ratio"] - 1) * 100),
+                "resize_verified": all(fit[variant]["checks"] and all(fit[variant]["checks"].values())
+                                       for variant in ("fitted", "resized"))
+                and bool(fit["resize"]["checks"]) and all(fit["resize"]["checks"].values()),
+            }
+        except (DatasetError, KeyError, TypeError, ValueError):
+            fit_status = None
+        return render_template("ring01_fit.html", fit=fit_status)
+
+    @app.get("/ring01-fit/assets/<asset>")
+    def ring01_fit_asset(asset: str):
+        if asset not in _RING01_FIT_ASSETS:
+            raise AssetNotFoundError("Unknown Ring01 fit artifact")
+        path = repository._safe_path(_RING01_FIT_ASSETS[asset])
+        return send_file(path, as_attachment=path.suffix == ".step", download_name=asset, conditional=True)
 
     @app.get("/api/health")
     def health():
