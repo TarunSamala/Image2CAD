@@ -1,0 +1,389 @@
+{
+  "object": "ring01",
+  "inputs": {
+    "prior_parameters_sha256": "7e94e32009ad487f2124296df2abd996b29cf7af3997dd15c258ca1ddb4a6fb7",
+    "angled_image_sha256": "4df18b5051d962f5fe4c5d9eab3e2818fd5d2dc3047df866b7207ab1b3aaa9c6",
+    "stone_anchor_mask_sha256": "7ef4af9581c3d18819234291ae666ab825dc3afe6632b3d23759469f62e3ed81",
+    "stone_anchor_center_px": [
+      137.43660714285716,
+      57.70223214285714
+    ]
+  },
+  "method": "orthographic aperture pose with a CAD band cross-section correction and a stone centroid up direction",
+  "ideal_circle_controls": [
+    {
+      "center_px": [
+        127.492919921875,
+        135.46322631835938
+      ],
+      "axes_px": [
+        64.87060546875,
+        149.23928833007812
+      ],
+      "minor_major_ratio": 0.43467511936450176,
+      "estimated_absolute_camera_y": 0.43467511936450176,
+      "nominal_px_per_unit": 8.07135145105885,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 14.623836631709805,
+      "ellipse_opening_iou": 0.9842690881186853,
+      "known_tilt_roll_azimuth_deg": [
+        34,
+        24,
+        28
+      ],
+      "axis_error_deg_modulo_symmetry": 4.211920139036126,
+      "unchanged_cad_iou": 0.6778497155189327,
+      "passed": false
+    },
+    {
+      "center_px": [
+        127.5565185546875,
+        135.40606689453125
+      ],
+      "axes_px": [
+        103.33402252197266,
+        150.88296508789062
+      ],
+      "minor_major_ratio": 0.6848620880546701,
+      "estimated_absolute_camera_y": 0.6848620880546701,
+      "nominal_px_per_unit": 8.16024689496434,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 13.42812536912764,
+      "ellipse_opening_iou": 0.9937399678972713,
+      "known_tilt_roll_azimuth_deg": [
+        50,
+        -18,
+        -20
+      ],
+      "axis_error_deg_modulo_symmetry": 2.906176987720392,
+      "unchanged_cad_iou": 0.799796126401631,
+      "passed": false
+    },
+    {
+      "center_px": [
+        127.56254577636719,
+        135.44705200195312
+      ],
+      "axes_px": [
+        103.97911834716797,
+        150.97901916503906
+      ],
+      "minor_major_ratio": 0.6886991247009342,
+      "estimated_absolute_camera_y": 0.6886991247009342,
+      "nominal_px_per_unit": 8.165441815307684,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 13.108358268111902,
+      "ellipse_opening_iou": 0.9929145768648993,
+      "known_tilt_roll_azimuth_deg": [
+        65,
+        36,
+        37
+      ],
+      "axis_error_deg_modulo_symmetry": 3.023938347045585,
+      "unchanged_cad_iou": 0.7948139797068771,
+      "passed": false
+    }
+  ],
+  "synthetic_controls": [
+    {
+      "center_px": [
+        127.492919921875,
+        135.46322631835938
+      ],
+      "axes_px": [
+        64.87060546875,
+        149.23928833007812
+      ],
+      "minor_major_ratio": 0.43467511936450176,
+      "estimated_absolute_camera_y": 0.4927318438803408,
+      "nominal_px_per_unit": 8.194950249311677,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 12.835990947475262,
+      "ellipse_opening_iou": 0.9842690881186853,
+      "known_tilt_roll_azimuth_deg": [
+        34,
+        24,
+        28
+      ],
+      "axis_error_deg_modulo_symmetry": 0.07490475181426096,
+      "unchanged_cad_iou": 0.9888191671420422,
+      "passed": true
+    },
+    {
+      "center_px": [
+        127.5565185546875,
+        135.40606689453125
+      ],
+      "axes_px": [
+        103.33402252197266,
+        150.88296508789062
+      ],
+      "minor_major_ratio": 0.6848620880546701,
+      "estimated_absolute_camera_y": 0.7198236279818794,
+      "nominal_px_per_unit": 8.190936592062997,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 12.81468144421727,
+      "ellipse_opening_iou": 0.9937399678972713,
+      "known_tilt_roll_azimuth_deg": [
+        50,
+        -18,
+        -20
+      ],
+      "axis_error_deg_modulo_symmetry": 0.017931641746453498,
+      "unchanged_cad_iou": 0.9895833333333334,
+      "passed": true
+    },
+    {
+      "center_px": [
+        127.56254577636719,
+        135.44705200195312
+      ],
+      "axes_px": [
+        103.97911834716797,
+        150.97901916503906
+      ],
+      "minor_major_ratio": 0.6886991247009342,
+      "estimated_absolute_camera_y": 0.723231590092796,
+      "nominal_px_per_unit": 8.195424806652087,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 12.814646616170663,
+      "ellipse_opening_iou": 0.9929145768648993,
+      "known_tilt_roll_azimuth_deg": [
+        65,
+        36,
+        37
+      ],
+      "axis_error_deg_modulo_symmetry": 0.07936935667064397,
+      "unchanged_cad_iou": 0.9925263277092062,
+      "passed": true
+    }
+  ],
+  "band_simulation_observed_ratio_camera_y_radius": [
+    [
+      0.16819448497085035,
+      0.24,
+      8.278748512268066
+    ],
+    [
+      0.1998390675513841,
+      0.27,
+      8.507264137268066
+    ],
+    [
+      0.23075967294333163,
+      0.3,
+      8.660661697387695
+    ],
+    [
+      0.26125950116185637,
+      0.32999999999999996,
+      8.782768249511719
+    ],
+    [
+      0.29349443631489486,
+      0.36,
+      8.875123977661133
+    ],
+    [
+      0.32304561274234417,
+      0.39,
+      8.971631050109863
+    ],
+    [
+      0.356191155682253,
+      0.42,
+      9.01722526550293
+    ],
+    [
+      0.3887923949609213,
+      0.44999999999999996,
+      9.055809020996094
+    ],
+    [
+      0.4208431695741883,
+      0.48,
+      9.09479808807373
+    ],
+    [
+      0.4534353453508752,
+      0.51,
+      9.120165824890137
+    ],
+    [
+      0.48617363672610736,
+      0.54,
+      9.146438598632812
+    ],
+    [
+      0.5184249155337065,
+      0.57,
+      9.169652938842773
+    ],
+    [
+      0.5524771727241876,
+      0.6,
+      9.17796516418457
+    ],
+    [
+      0.5845810544488891,
+      0.63,
+      9.191803932189941
+    ],
+    [
+      0.6176839529882371,
+      0.6599999999999999,
+      9.200695037841797
+    ],
+    [
+      0.6514741120862743,
+      0.69,
+      9.20753002166748
+    ],
+    [
+      0.6850595390390402,
+      0.72,
+      9.21037769317627
+    ],
+    [
+      0.7188471069921121,
+      0.75,
+      9.217799186706543
+    ],
+    [
+      0.751554164517798,
+      0.78,
+      9.223705291748047
+    ],
+    [
+      0.7853588886955465,
+      0.8099999999999999,
+      9.229381561279297
+    ],
+    [
+      0.8188829497965537,
+      0.84,
+      9.232928276062012
+    ],
+    [
+      0.8517250060044116,
+      0.87,
+      9.235902786254883
+    ],
+    [
+      0.8864677932748826,
+      0.8999999999999999,
+      9.235206604003906
+    ],
+    [
+      0.9200507730815947,
+      0.9299999999999999,
+      9.237513542175293
+    ],
+    [
+      0.9540888076375522,
+      0.96,
+      9.23702335357666
+    ]
+  ],
+  "control_gate": {
+    "max_axis_error_deg": 6.0,
+    "min_cad_reprojection_iou": 0.8,
+    "passed": true
+  },
+  "real_ring01": {
+    "raw": {
+      "center_px": [
+        132.40243530273438,
+        130.19094848632812
+      ],
+      "axes_px": [
+        57.21458435058594,
+        144.1873016357422
+      ],
+      "minor_major_ratio": 0.3968073727818704,
+      "estimated_absolute_camera_y": 0.45750213801475303,
+      "nominal_px_per_unit": 7.952477093776864,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 18.70305989002419,
+      "ellipse_opening_iou": 0.7944390648775764,
+      "height_model_relative_error": 0.4600359008605924,
+      "camera_direction": [
+        0.1713566186811096,
+        0.45750213801475303,
+        0.872541519325073
+      ],
+      "silhouette_sha256": "b385452cee8ac92ab5fb07a21f4f06eed23421ee6715b35a3ca1dcd507f02332",
+      "same_raw_photo_mask_iou": 0.4985121378230227
+    },
+    "reflection_corrected": {
+      "center_px": [
+        132.45120239257812,
+        129.0103302001953
+      ],
+      "axes_px": [
+        53.885799407958984,
+        144.24757385253906
+      ],
+      "minor_major_ratio": 0.37356468444346375,
+      "estimated_absolute_camera_y": 0.4359873021507301,
+      "nominal_px_per_unit": 7.98024864115099,
+      "crown_facing_hypotheses": 2,
+      "apparent_head_height_nominal_units": 19.24347302063063,
+      "ellipse_opening_iou": 0.8117543084401238,
+      "height_model_relative_error": 0.5022227182381445,
+      "camera_direction": [
+        0.16304437887966897,
+        0.4359873021507301,
+        0.8850602255660746
+      ],
+      "silhouette_sha256": "3a0e440eccd20fcf2e7688939a775b0b634f32328760a42abc7751dc5b57cee9",
+      "same_raw_photo_mask_iou": 0.5047491953842531
+    }
+  },
+  "head_height_consistency": {
+    "max_relative_error": 0.15,
+    "passed": false
+  },
+  "gallery_evidence": {
+    "views": {
+      "side": {
+        "candidate_dark_rows_y_px": [
+          33,
+          42
+        ],
+        "prominence_8bit_gray": [
+          178.06,
+          111.94
+        ],
+        "sample_x_px": [
+          130,
+          146
+        ],
+        "stone_top_y_px": 19,
+        "stone_height_px": 32
+      },
+      "back": {
+        "candidate_dark_rows_y_px": [
+          34,
+          43
+        ],
+        "prominence_8bit_gray": [
+          156.82,
+          108.53
+        ],
+        "sample_x_px": [
+          127,
+          143
+        ],
+        "stone_top_y_px": 19,
+        "stone_height_px": 35
+      }
+    },
+    "two_bands_within_2px_in_both_views": true,
+    "gallery_rail_identities_verified": false,
+    "claw_attachment_depth_verified": false
+  },
+  "original_geometry_retained": true,
+  "decision": "retain_editable_checkpoint_pending_verified_pose_and_gallery_labels",
+  "calibration_limits": "Circular-band and orthographic assumptions. The angled image supplies pose cues; the reprojection is diagnostic, not independent geometry validation or metric calibration."
+}

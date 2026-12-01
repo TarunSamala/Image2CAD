@@ -1,0 +1,20 @@
+{
+  "source": "Visual audit of enlarged original Ring01 raster images with a pixel grid",
+  "authority": "provisional visible cap-center observations, not confirmed cross-view identities",
+  "estimated_pixel_uncertainty": 2.0,
+  "coordinate_order": "clockwise in each image, starting with the uppermost left-side cap",
+  "views": {
+    "front": {
+      "sha256": "a564f0be433b01639ae981c493e6cddea11b04ef2fea0411804cc3b8cc553a74",
+      "cap_centers_xy_px": [[112.5, 71.0], [178.0, 71.0], [177.5, 139.0], [112.5, 138.5]]
+    },
+    "top": {
+      "sha256": "fd2b70e7ade09adcc41ac0e9ff5cbccc2e77543d7ccbb2831fb14285a9bf70c7",
+      "cap_centers_xy_px": [[114.0, 80.5], [175.5, 80.5], [175.0, 143.5], [113.0, 143.5]]
+    },
+    "angled": {
+      "sha256": "4df18b5051d962f5fe4c5d9eab3e2818fd5d2dc3047df866b7207ab1b3aaa9c6",
+      "cap_centers_xy_px": [[117.0, 30.0], [168.0, 51.5], [142.0, 94.5], [91.5, 73.0]]
+    }
+  }
+}

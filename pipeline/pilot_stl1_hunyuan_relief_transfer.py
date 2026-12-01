@@ -80,12 +80,12 @@ def _displacements(base, donor):
     return displacement, field
 
 
-def _project_fixed(mesh, camera, transform):
+def _project_fixed(mesh, camera, transform, *, shape=(AUDIT_SIZE, AUDIT_SIZE)):
     scale, (u_center, v_center), (x0, y0, x1, y1) = transform
     vertices = np.asarray(mesh.vertices)
     x = (vertices @ camera.right - u_center) * scale + (x0 + x1) / 2
     y = -(vertices @ camera.up - v_center) * scale + (y0 + y1) / 2
-    result = np.zeros((AUDIT_SIZE, AUDIT_SIZE), np.uint8)
+    result = np.zeros(shape, np.uint8)
     for triangle in np.rint(np.column_stack([x, y])[mesh.faces]).astype(np.int32):
         cv2.fillConvexPoly(result, triangle, 1)
     return result > 0
