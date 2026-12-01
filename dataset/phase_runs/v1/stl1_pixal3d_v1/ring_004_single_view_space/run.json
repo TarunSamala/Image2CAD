@@ -1,0 +1,26 @@
+{
+  "service": "https://huggingface.co/spaces/TencentARC/Pixal3D",
+  "access": "anonymous ZeroGPU",
+  "input_mode": "single_image",
+  "input_path": "dataset/phase_runs/v1/stl1_pixal3d_v1/ring_004/views/front.png",
+  "input_sha256": "8c6f3bcdbb9b1c23146d00f0a70a96bc43fc8e377a0d4f3320db258218946dc8",
+  "generation": {
+    "seed": 42,
+    "resolution": 1024,
+    "estimated_camera": true,
+    "sampling_steps_per_stage": 12
+  },
+  "official_export": "refused because the 240 second request exceeded the anonymous GPU limit",
+  "local_export": {
+    "format": "geometry-only GLB",
+    "decoder": "https://github.com/raven38/pixal3d.cpp/tree/d1b4926452f9e09702b891db5f05acc845e153ed",
+    "decoder_weight_sha256": "0de7c7a675022dd8696d526a9279e5a50b2a35c8a79452f434a72dc53d40f169",
+    "state_sha256": "c14afa5e386453a2903916eaf42c4732e5a713f072a3ea8f8349bab5b2b7fb9a",
+    "mesh_sha256": "76938bb7eee45060554d6eea297b1779045b5c9bfb90d38fb248104a821dd7a8",
+    "original_triangles": 4520318,
+    "reduced_triangles": 1688883,
+    "method": "CPU FlexiDualGrid decode and MeshLab topology-preserving decimation"
+  },
+  "preview": "clay_turntable.png",
+  "evaluation": "evaluation.json"
+}
