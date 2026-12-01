@@ -104,22 +104,16 @@ def _watertight_print_mesh(mesh, pitch=0.05):
     return result
 
 
-def build(fit_path: Path, output_dir: Path) -> dict:
-    import cadquery as cq
-    import trimesh
-
-    fit = json.loads(fit_path.read_text(encoding="utf-8"))
-    p = fit["optimized"]["parameters"]
-    output_stage = fit.get("output_stage", "phase3_3_1")
-    output_dir.mkdir(parents=True, exist_ok=True)
+def build_solitaire(cq, p):
+    """Regenerate the legacy Ring01 B-reps and expose each source component."""
     lower_z, upper_z = p["lower_gallery_z"], p["lower_gallery_z"] + p["gallery_gap"]
     stone_radius = p["stone_radius"]
 
-    shank_base = cq.Solid.makeTorus(p["hoop_radius"], p["shank_radius"]).rotate((0, 0, 0), (1, 0, 0), 90)
-    shank_scale = p["shank_depth_radius"] / p["shank_radius"]
-    shank_matrix = cq.Matrix([[1, 0, 0, 0], [0, shank_scale, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
-    shank = cq.Workplane(obj=shank_base.transformGeometry(shank_matrix))
-    metal = shank
+    # Revolve the elliptic profile directly. An affine-transformed torus has
+    # the same nominal dimensions but can produce an invalid OCCT seam.
+    shank = (cq.Workplane("XY").moveTo(p["hoop_radius"], 0)
+             .ellipse(p["shank_radius"], p["shank_depth_radius"])
+             .revolve(360, (0, 0), (0, 1)))
     shoulder_shapes = []
     shoulder_records = []
     for sign_x in (-1.0, 1.0):
@@ -128,7 +122,6 @@ def build(fit_path: Path, output_dir: Path) -> dict:
             control = cq.Vector(p["shoulder_control_x"] * sign_x, p["shoulder_control_y"] * sign_y, p["shoulder_control_z"])
             end = cq.Vector(p["shoulder_end_x"] * sign_x, p["shoulder_end_y"] * sign_y, lower_z + 0.25)
             shoulder = _tube(cq, _quadratic(cq, start, control, end), p["shoulder_radius"], p["shoulder_tip_radius"])
-            metal = metal.union(shoulder)
             shoulder_shapes.append(shoulder.val())
             shoulder_records.append({"start": list(start.toTuple()), "control": list(control.toTuple()), "end": list(end.toTuple())})
 
@@ -142,7 +135,6 @@ def build(fit_path: Path, output_dir: Path) -> dict:
         .circle(max(0.6, stone_radius - p["upper_inner_inset"]))
         .extrude(p["upper_gallery_height"]).translate((0, 0, upper_z))
     )
-    metal = metal.union(lower_gallery)
     prong_records = []
     strut_shapes, prong_shapes = [], []
     for angle in (45, 135, 225, 315):
@@ -151,7 +143,6 @@ def build(fit_path: Path, output_dir: Path) -> dict:
         strut_start = cq.Vector((stone_radius + p["strut_base_extra"]) * cosine, (stone_radius + p["strut_base_extra"]) * sine, lower_z + 0.10)
         strut_end = cq.Vector((stone_radius + p["strut_top_extra"]) * cosine, (stone_radius + p["strut_top_extra"]) * sine, upper_z + 0.12)
         strut = _cone(cq, strut_start, strut_end, p["strut_radius"], p["strut_radius"])
-        metal = metal.union(strut)
         strut_shapes.append(strut.val())
 
         from prong_geometry import claw_control, cubic_points
@@ -160,10 +151,8 @@ def build(fit_path: Path, output_dir: Path) -> dict:
         points, radii = cubic_points(claw, vector=cq.Vector, count=13)
         prong = _variable_tube(cq, points, radii)
         prong = prong.union(cq.Workplane(obj=cq.Solid.makeSphere(p["prong_cap_radius"], points[-1])))
-        metal = metal.union(prong)
         prong_shapes.append(prong.val())
         prong_records.append(asdict(claw))
-    metal = metal.union(upper_gallery)
 
     # A 32-sided three-level brilliant proxy preserves an editable planar
     # crown, girdle and pavilion while avoiding the previous smooth dome.
@@ -176,6 +165,53 @@ def build(fit_path: Path, output_dir: Path) -> dict:
         .workplane(offset=p["stone_top_z"] - p["stone_girdle_z"]).polygon(32, stone_radius * 1.08).loft()
     )
     stone = stone.union(crown)
+
+    components = {
+        "band": shank.val(),
+        "stone": stone.val(),
+        "lower_gallery": lower_gallery.val(),
+        "seat": upper_gallery.val(),
+        **{f"shoulder_{i}": shape for i, shape in enumerate(shoulder_shapes, 1)},
+        **{f"strut_{i}": shape for i, shape in enumerate(strut_shapes, 1)},
+        **{record["prong_id"]: shape for record, shape in zip(prong_records, prong_shapes)},
+    }
+    # Resolve intersecting shoulder, rail, and claw junctions in one Boolean.
+    # Sequential fusion can discard parts of the band at intermediate seams.
+    setting_names = [name for name in components if name not in ("band", "stone")]
+    stone_shape = components["stone"]
+    band = components["band"]
+    for tolerance in (None, 1e-6, 1e-5, 1e-4):
+        metal = band.copy().fuse(*(components[name].copy() for name in setting_names), tol=tolerance)
+        if len(metal.Solids()) == 1 and metal.isValid() and metal.Volume() >= band.Volume():
+            break
+    else:
+        raise ValueError("Could not fuse one valid Ring01 metal solid while preserving the band")
+    if metal.copy().intersect(stone_shape.copy()).Volume() > 1e-6:
+        metal = metal.cut(stone_shape.copy(), tol=1e-6)
+    for name in setting_names:
+        component = components[name]
+        if component.copy().intersect(stone_shape.copy()).Volume() > 1e-6:
+            components[name] = component.copy().cut(stone_shape.copy(), tol=1e-6)
+    cavity = cq.Solid.makeCylinder(max(0.6, stone_radius - p["upper_inner_inset"]),
+                                  p["upper_gallery_height"], cq.Vector(0, 0, upper_z))
+    return {
+        "metal": cq.Workplane(obj=metal), "stone": stone, "components": components, "seat_cavity": cavity,
+        "shoulder_records": shoulder_records, "prong_records": prong_records,
+        "setting_parts": [components[name] for name in setting_names],
+        "prong_shapes": [components[record["prong_id"]] for record in prong_records],
+    }
+
+
+def build(fit_path: Path, output_dir: Path) -> dict:
+    import cadquery as cq
+    import trimesh
+
+    fit = json.loads(fit_path.read_text(encoding="utf-8"))
+    p = fit["optimized"]["parameters"]
+    output_stage = fit.get("output_stage", "phase3_3_1")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    built = build_solitaire(cq, p)
+    metal, stone = built["metal"], built["stone"]
 
     prefix = output_dir / f"ring01_{output_stage}"
     paths = {
@@ -199,11 +235,11 @@ def build(fit_path: Path, output_dir: Path) -> dict:
     cq.exporters.export(assembly, str(paths["assembly_step"]))
     cq.exporters.export(metal_import, str(paths["metal_occt_stl"]))
     cq.exporters.export(stone_import, str(paths["stone_stl"]))
-    setting_parts = shoulder_shapes + [lower_gallery.val(), upper_gallery.val()] + strut_shapes + prong_shapes
-    verified_shank = cq.Workplane(obj=shank_base.transformGeometry(shank_matrix))
+    setting_parts = built["setting_parts"]
+    verified_shank = cq.Workplane(obj=built["components"]["band"])
     cq.exporters.export(verified_shank, str(paths["shank_stl"]))
     cq.exporters.export(cq.Workplane(obj=cq.Compound.makeCompound(setting_parts)), str(paths["setting_stl"]))
-    cq.exporters.export(cq.Workplane(obj=cq.Compound.makeCompound(prong_shapes)), str(paths["prongs_stl"]))
+    cq.exporters.export(cq.Workplane(obj=cq.Compound.makeCompound(built["prong_shapes"])), str(paths["prongs_stl"]))
     metal_source_mesh = trimesh.load(paths["metal_occt_stl"], force="mesh")
     stone_mesh = trimesh.load(paths["stone_stl"], force="mesh")
     rejected_long_faces = _reject_impossible_triangles(metal_source_mesh)
@@ -227,9 +263,9 @@ def build(fit_path: Path, output_dir: Path) -> dict:
                      "cathedral_shoulder_count": 4, "gallery_rail_count": 2, "open_gallery": True,
                      "basket_strut_count": 4, "prong_count": 4, "curved_prongs": True,
                      "prong_curve_version": "cubic_claw_v1",
-                     "individual_prong_ids": [record["prong_id"] for record in prong_records],
+                     "individual_prong_ids": [record["prong_id"] for record in built["prong_records"]],
                      "faceted_stone": True,
-                     "stone_sides": 32, "shoulders": shoulder_records, "prongs": prong_records},
+                     "stone_sides": 32, "shoulders": built["shoulder_records"], "prongs": built["prong_records"]},
         "validation": {"metal_solid_count": len(metal_solids), "stone_solid_count": len(stone_solids), "assembly_solid_count": len(assembly.Solids()),
                        "metal_is_single_solid": len(metal_solids) == 1, "stone_is_single_solid": len(stone_solids) == 1,
                        "metal_brep_valid": bool(metal_solids) and all(solid.isValid() for solid in metal_solids),
