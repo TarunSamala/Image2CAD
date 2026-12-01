@@ -1,0 +1,198 @@
+{
+  "object_id": "ring01",
+  "scale": "nominal units; physical scale unverified",
+  "search": {
+    "initial_objective": 0.5649533048562508,
+    "fitted_objective": 0.5930257740792501,
+    "evaluations": 41
+  },
+  "fit_views": [
+    "front",
+    "side"
+  ],
+  "fit_input_hashes": {
+    "front": {
+      "image_sha256": "a564f0be433b01639ae981c493e6cddea11b04ef2fea0411804cc3b8cc553a74",
+      "mask_sha256": {
+        "jewelry": "5dc6cf1ae579eca7fbcc7d552f831ead76212ec72c440c27b1321096ed599f8e",
+        "shank": "11f17a8179a5c521f02f173349068e916541350dac894ee5e01d06bb3721181f",
+        "stone_amodal": "c34eacab41b322918f6b9864e800de933c443e72bad3ec5586f9be3ac79db90d",
+        "setting": "67e9f7d0655e75b4e5bdf2a23b63b5b24d9f9f3da3d352723003434ded460db5",
+        "prongs": "52fa5a63606ca213bcb38890442020d00e9572fcc997a9d121755db18331e953"
+      }
+    },
+    "side": {
+      "image_sha256": "3a6d9ca7fb4f2d7390b8fd573d2f9e6624543d38b4fdb66bb356c90f3598cf14",
+      "mask_sha256": {
+        "jewelry": "cbd35f7198b07b7d0ff2aebda373ad86b7e1b38009ae1ab7a22030bb956661b0",
+        "shank": "439d84ef1e379017c2c25059fc3b8f4a013e3aa5f5457a322589f4b3d3ed7b73",
+        "stone_amodal": "d77c6133596b74b0a7258dd682d6e4c325197ff4c63bd903577d608c8757974a",
+        "setting": "0adb1bdbf26406cf7d694354c8db4fcc3657279aed5dba53adc6153a4ca0190e",
+        "prongs": "109928ff6cfcc33e2c1566a32bc08d11f41181b0bbb57de5096a41e60d0ceedf"
+      }
+    }
+  },
+  "fixed_camera_assessment": {
+    "nominal_proxy": {
+      "front": {
+        "objective": 0.622295,
+        "silhouette_iou": 0.711872,
+        "detail_region_iou": 0.781237,
+        "component_mean_iou": 0.363063,
+        "detail_boundary_f1": 0.549335,
+        "negative_space_iou": 0.737186
+      },
+      "side": {
+        "objective": 0.510218,
+        "silhouette_iou": 0.63933,
+        "detail_region_iou": 0.532885,
+        "component_mean_iou": 0.379163,
+        "detail_boundary_f1": 0.35897,
+        "negative_space_iou": 0.647559
+      },
+      "angled": {
+        "objective": 0.332434,
+        "silhouette_iou": 0.313484,
+        "detail_region_iou": 0.463829,
+        "component_mean_iou": 0.227922,
+        "detail_boundary_f1": 0.253277,
+        "negative_space_iou": 0.463221
+      }
+    },
+    "fitted_exact": {
+      "front": {
+        "objective": 0.637358,
+        "silhouette_iou": 0.737111,
+        "detail_region_iou": 0.790334,
+        "component_mean_iou": 0.386462,
+        "detail_boundary_f1": 0.5463,
+        "negative_space_iou": 0.740421
+      },
+      "side": {
+        "objective": 0.547428,
+        "silhouette_iou": 0.671866,
+        "detail_region_iou": 0.566672,
+        "component_mean_iou": 0.406209,
+        "detail_boundary_f1": 0.430577,
+        "negative_space_iou": 0.671408
+      },
+      "angled": {
+        "objective": 0.341221,
+        "silhouette_iou": 0.320287,
+        "detail_region_iou": 0.469428,
+        "component_mean_iou": 0.253845,
+        "detail_boundary_f1": 0.248357,
+        "negative_space_iou": 0.468318
+      }
+    },
+    "angled_iou_gate": 0.7,
+    "passed": false
+  },
+  "reference_informed_camera_diagnostic": {
+    "pose": {
+      "tilt_deg": 30,
+      "roll_deg": 30,
+      "angled_mask_used_for_camera_fit": true
+    },
+    "scores": {
+      "objective": 0.358366,
+      "silhouette_iou": 0.469717,
+      "detail_region_iou": 0.403848,
+      "component_mean_iou": 0.255363,
+      "detail_boundary_f1": 0.182205,
+      "negative_space_iou": 0.509182
+    }
+  },
+  "fitted": {
+    "named_step": "data/ring01_editable_fit_v1/fitted/ring01_parts.step",
+    "component_hashes": {
+      "band": "659f5b9150293c5cf6369a3c556456fd2d120601927021242b621ec5ba4acd5a",
+      "stone": "a77d9b0c02632371bef20273714bd11e6c588b747e2e9b3267e489c94348e9a4",
+      "lower_gallery": "99684c526e9ef1d603b327c43e4e7d02d41973012010bf799ffcbaa4f246e586",
+      "seat": "b265c02ec01f4f68ccb460f51ee3a0ded8fc051594cc22d45213f1b5b3c1dae3",
+      "shoulder_1": "6b675cdb47feac4016bef2ae0f2e9b18755f2351f5f1b332765e5cd664c819dc",
+      "shoulder_2": "39e49c81bf90535a9915f53c0251a0f82e613a13177b8bc1ded081b7e7b053f0",
+      "shoulder_3": "fb1501e03908b3748249a78e1e8d201f793773c80d5ccc483ef0442b7c401452",
+      "shoulder_4": "1fb40f92f6c2dd1c805a8e8aad208a7b06cb7e35b9369ada01cbcc1732ef3947",
+      "strut_1": "914e65f25be9a25cadc6b0272db314f04f591ef7b11c225b0348a04b667e6c9e",
+      "strut_2": "7ddaba9783ed15309de4f11647f809bc3aeb642620c19fa0adf17a5ea994aaf5",
+      "strut_3": "3da28ec2df51974bdec10ec1886a3aec2bd3072d2ca9398fcbf32ca5cc4f61cf",
+      "strut_4": "5c42c7de324039f7d1118234ba75c6784b07334f15016741ba44c5155028b31f",
+      "prong_ne": "3e674e14be5c4fc1562d438b81e5949448744031eab4ac331d367832420895d9",
+      "prong_nw": "f5891d431cbb6d4d39c13e51cbf3b96f672ec22a42277c0ef534362b3785be8a",
+      "prong_sw": "3c7452b6a84cac5f11e62228ddec74c00bcb170504040e6afa57bce465b9044f",
+      "prong_se": "57b505ed5dd4085c689c6b2de642d5d037a5f4a70cfad3ff3b502fd0abecea75",
+      "seat_cavity": "eff7359512cf0c5607fb1defd84a43853df0e99eefcf0a0ab55e2a07cdcfb8f4"
+    },
+    "checks": {
+      "independent_parts_valid": true,
+      "metal_one_valid_solid": true,
+      "stone_one_valid_solid": true,
+      "four_named_prongs": true,
+      "step_reload_preserves_valid_solids": true,
+      "seat_cavity_open": true,
+      "stone_metal_no_volume_interference": true
+    },
+    "stone_metal_overlap_nominal_units_cubed": 0.0,
+    "cavity_metal_overlap_nominal_units_cubed": 0.0,
+    "cavity_volume_nominal_units_cubed": 8.203623311254148
+  },
+  "resized": {
+    "named_step": "data/ring01_editable_fit_v1/resized/ring01_parts.step",
+    "component_hashes": {
+      "band": "659f5b9150293c5cf6369a3c556456fd2d120601927021242b621ec5ba4acd5a",
+      "stone": "13d4bf456631391f5503b9d1e17b9cdc91e7f0b79fe9bc875c0d8d3eef84844e",
+      "lower_gallery": "14fae1ce4eae5f92862b3407edf19001cc25ad7b5c684dfdd4c7f40a18219f7d",
+      "seat": "81bcc33f0cc803ed10c42b0b128b4068ed1b79a243acd1092400ad3abb1bdc61",
+      "shoulder_1": "6b675cdb47feac4016bef2ae0f2e9b18755f2351f5f1b332765e5cd664c819dc",
+      "shoulder_2": "39e49c81bf90535a9915f53c0251a0f82e613a13177b8bc1ded081b7e7b053f0",
+      "shoulder_3": "fb1501e03908b3748249a78e1e8d201f793773c80d5ccc483ef0442b7c401452",
+      "shoulder_4": "1fb40f92f6c2dd1c805a8e8aad208a7b06cb7e35b9369ada01cbcc1732ef3947",
+      "strut_1": "210d667cf9876c55436f304d83ea65f4a1b8219249962a5d0262c238ceaaf2e2",
+      "strut_2": "11a31915a70713724a307c8a62054d002dc737f8744c6662f884de5e6f981856",
+      "strut_3": "9d8b5e003821b4dbf351a093eef0042963765354d16fe6d85634ab90ce4fc9da",
+      "strut_4": "42c3a5b4466e63d9cc672de81b74135728b07b1aa45f4c83fca1e37a84816c65",
+      "prong_ne": "c73ac49b965db2f2e816c73b72fe5acc5979923f6d0ff007e53d9baea86ef8eb",
+      "prong_nw": "2af8b2d385c0224ecb76279144540d34a3b9b1feffa91084fd4f019e90cf852b",
+      "prong_sw": "6b3a892f09f9190fe7c158faea310234f2d8786edf4349eb1ef99b76719e1734",
+      "prong_se": "22e26177a7676647aba6da7ea8c8117cb607416875775b3bd080a3a0c0a42c67",
+      "seat_cavity": "c713a6a93e9989f9221d875581b9a8490dc3a8c8bc6fa4ffb1b677057c5e5f96"
+    },
+    "checks": {
+      "independent_parts_valid": true,
+      "metal_one_valid_solid": true,
+      "stone_one_valid_solid": true,
+      "four_named_prongs": true,
+      "step_reload_preserves_valid_solids": true,
+      "seat_cavity_open": true,
+      "stone_metal_no_volume_interference": true
+    },
+    "stone_metal_overlap_nominal_units_cubed": 0.0,
+    "cavity_metal_overlap_nominal_units_cubed": 0.0,
+    "cavity_volume_nominal_units_cubed": 9.647821254608537
+  },
+  "resize": {
+    "stone_diameter_ratio": 1.08,
+    "changed_components": [
+      "lower_gallery",
+      "prong_ne",
+      "prong_nw",
+      "prong_se",
+      "prong_sw",
+      "seat",
+      "seat_cavity",
+      "stone",
+      "strut_1",
+      "strut_2",
+      "strut_3",
+      "strut_4"
+    ],
+    "checks": {
+      "band_brep_unchanged": true,
+      "stone_seat_cavity_and_four_prongs_changed": true,
+      "seat_cavity_grew": true
+    }
+  },
+  "preview": "data/ring01_editable_fit_v1/comparison.png",
+  "elapsed_seconds": 48.39
+}
