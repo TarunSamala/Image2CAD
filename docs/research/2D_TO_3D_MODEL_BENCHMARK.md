@@ -17,7 +17,7 @@ The initial registry contains these relevant model families:
 - InstantMesh;
 - LGM;
 - DreamGaussian;
-- TRELLIS and TRELLIS.2;
+- TRELLIS, TRELLIS.2 and Pixal3D;
 - Hunyuan3D-2mv and Hunyuan3D 2.1;
 - PartCrafter.
 
@@ -107,6 +107,88 @@ checks the projected top outline and the main enclosed opening in a common
 hull frame, alongside mesh connectivity, winding and watertightness. It
 keeps the unused angled comparison available separately. The thresholds
 are provisional for the selected sculptural ring pilot.
+
+### InstantMesh with real ring views
+
+[The InstantNeRF pilot](../../pipeline/pilot_stl1_instantmesh_real_views.py)
+uses the published InstantMesh reconstruction stage with front, top, left and
+right STL-1 photos. The official single-photo path generates a six-view image
+grid first. This experiment supplies real views directly and conditions the
+encoder with approximate cameras in the hull frame. The camera parameters
+are hypotheses, and the input distribution differs from the published
+single-photo pipeline.
+
+The pinned NeRF-base checkpoint ran on the laptop GPU and produced three
+meshes. All three missed parts of the shank. None passed the structure gate.
+This is evidence about the real-view adapter and its approximate cameras.
+The InstantMesh single-photo pipeline remains a separate comparison.
+
+[The landmark visibility review](../../data/stl1_relief_landmark_visibility_v1/review.json)
+records which front details could be recognized in the prepared images of
+Rings 5 and 4. The side views provide more support for the outer ornament than
+for the face and crown. The one angled view useful for the central detail
+remains available for independent evaluation.
+
+## Ring reconstruction from learned 3D geometry
+
+Meshy exposes separate mesh generation, texturing and remeshing steps. Tripo
+documents an image-to-multiview stage, multi-view reconstruction and an
+optional 3D segmentation step that takes an existing mesh. These public
+interfaces show the product workflow. Open implementations can explain and
+test the underlying mechanisms. [Meshy workflow](https://docs.meshy.ai/en/api/multi-image-to-3d) ·
+[Tripo generation](https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/p) ·
+[Tripo segmentation](https://developers.tripo3d.ai/en/docs/mesh-segment)
+
+- **One image or text.** InstantMesh's official workflow synthesizes a
+  consistent set of views and reconstructs a mesh from that set. TRELLIS
+  documents native text conditioning and a text-to-image-to-3D route. Treat
+  generated views as hypotheses when the task starts with a real ring.
+  [InstantMesh](https://github.com/TencentARC/InstantMesh) ·
+  [TRELLIS](https://github.com/microsoft/TRELLIS)
+- **Multiple real images.** Pixal3D's multi-view code projects DINOv3 image
+  features into a shared 3D grid using the supplied poses. It then generates
+  sparse structure, detailed shape and texture at progressively finer
+  resolution. This is the main experiment because it can use image
+  structure inside the silhouettes. [Pinned Pixal3D code](https://github.com/TencentARC/Pixal3D/tree/f7cf38429b0bd264f1995f0f8743a88b1c728b94) ·
+  [Pinned model snapshot](https://huggingface.co/TencentARC/Pixal3D/tree/b0cb2e1b794cab9aa0ac38a95d794a4d9337437f)
+- **Editable parts.** PartField groups an existing mesh using learned 3D
+  features. PartCrafter generates disjoint part meshes from the image.
+  Treat groups as proposals and verify each stone, prong or seat against the
+  source views before assigning a persistent CAD component. [PartField](https://github.com/nv-tlabs/PartField) ·
+  [PartCrafter](https://github.com/wgsxm/PartCrafter)
+
+The [Pixal3D adapter](../../pipeline/benchmark_stl1_pixal3d.py) prepares
+four 1024px RGBA images and a Blender camera-to-world manifest for each of
+Rings 4, 12 and 20. It uses common axis framing and the reference rig's
+20-degree field of view as camera hypotheses. The angled images and paired
+OBJs remain outside the generation package. The three test objects are
+excluded.
+
+Run the following on a GPU configured for the pinned release. Use the
+four-view `pipeline_mv.json` and its weights from the local model snapshot.
+Set `views` to an exported ring's views directory and `candidate_dir` to the
+GLB output folder. Repeat the inference command for each ring.
+
+```sh
+python -m pipeline.benchmark_stl1_pixal3d
+
+# From the pinned Pixal3D checkout, with the four variables set to local paths or IDs.
+ATTN_BACKEND=sdpa python inference_mv.py --views_dir "$views" \
+  --model_path "$model_snapshot" --config_file pipeline_mv.json \
+  --seed 42 --resolution 1024 --low_vram --output "$candidate_dir/$object_id.glb"
+
+# From the Image2CAD checkout, with the candidate directory in scope.
+python -m pipeline.benchmark_stl1_pixal3d --candidate-dir "$candidate_dir"
+```
+
+The import grades the untextured geometry from the frozen angled camera,
+positions candidates using only the four-view hull and requires at least
+0.85 angled IoU on **each** validation ring. Each mesh must also pass the
+top-opening and structure checks and preserve any confirmed side aperture.
+Keep the export, root image hashes, model and code revisions, seed and
+reconstruction settings with the results. A passing visual cohort supports
+the next CAD experiment. Scale and manufacturing checks remain a separate
+milestone.
 
 ## Standard experiment contract
 
