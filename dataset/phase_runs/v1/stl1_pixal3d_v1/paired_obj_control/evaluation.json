@@ -1,0 +1,396 @@
+{
+  "frozen_benchmark_sha256": "bfc562128369e7d1acea20578fb2b961da18352ffa621f27a1e6e3dcbc2ce754",
+  "side_opening_report_sha256": "6c2538547538022b6cc0fdddd434d0360e68a2d15349e8dd466124e2b74c1b2c",
+  "camera": {
+    "azimuth": 60,
+    "elevation": 40
+  },
+  "min_angled_iou_per_ring": 0.85,
+  "required": 3,
+  "scored": 3,
+  "passed": 0,
+  "cohort_passes": false,
+  "objects": [
+    {
+      "object_id": "ring_004",
+      "candidate_mesh_sha256": "2df1325423cca43feb46983d20f4849828ee9ea4aa525a73d5258623e915d67f",
+      "alignment": {
+        "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+        "iterations": 30,
+        "mean_distance_history": [
+          0.01946249,
+          0.01930077,
+          0.01917383,
+          0.01907411,
+          0.0189908,
+          0.01892586,
+          0.01887611,
+          0.01883476,
+          0.01879876,
+          0.0187686,
+          0.01874321,
+          0.01872286,
+          0.01870807,
+          0.01869546,
+          0.01868576,
+          0.01867835,
+          0.01867188,
+          0.01866619,
+          0.01866052,
+          0.01865418,
+          0.01864716,
+          0.01863936,
+          0.01863137,
+          0.01862435,
+          0.01861559,
+          0.01860544,
+          0.01859488,
+          0.01858571,
+          0.01857836,
+          0.01857049
+        ],
+        "rotation_source_to_target": [
+          [
+            -0.999835943,
+            0.0147962743,
+            0.0104478391
+          ],
+          [
+            -0.0105230928,
+            -0.005017301,
+            -0.9999320433
+          ],
+          [
+            -0.0147428488,
+            -0.999877941,
+            0.0051721804
+          ]
+        ],
+        "source_center": [
+          -0.0012876297540769799,
+          0.5028101507721937,
+          -0.0006348353696116749
+        ],
+        "source_extent": 1.8942359061498717,
+        "normalized_translation": [
+          0.0006980660068229956,
+          -0.020285201741421403,
+          -0.0049109731748374725
+        ]
+      },
+      "baseline_angled": {
+        "silhouette_iou": 0.654518,
+        "boundary_f1_2px": 0.203456,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.82218
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.666667
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "candidate_angled": {
+        "silhouette_iou": 0.566299,
+        "boundary_f1_2px": 0.190795,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4707,
+            "projected_empty_fraction": 0.756533
+          },
+          {
+            "target_area_px": 21,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 1.0
+          },
+          {
+            "target_area_px": 18,
+            "projected_empty_fraction": 0.444444
+          }
+        ]
+      },
+      "structure": {
+        "eligible_for_next_geometry_review": false,
+        "checks": {
+          "watertight": true,
+          "consistent_winding": true,
+          "single_connected_body": false,
+          "finger_opening_visible_and_preserved": true,
+          "top_silhouette_preserved": false,
+          "confirmed_side_opening_preserved": false
+        },
+        "connected_bodies": 2,
+        "top_silhouette_iou": 0.59585,
+        "largest_top_opening": {
+          "target_area_px": 16554,
+          "projected_empty_fraction": 0.958077
+        },
+        "side_opening": {
+          "status": "blocked",
+          "confirmed_rays": 16,
+          "confirmed_rays_blocked": 14,
+          "disputed_rays": 33,
+          "disputed_rays_open": 8
+        }
+      },
+      "preview": "dataset/phase_runs/v1/stl1_pixal3d_v1/paired_obj_control/ring_004_comparison.png",
+      "passes_visual_gate": false
+    },
+    {
+      "object_id": "ring_012",
+      "candidate_mesh_sha256": "671efb5e7cfe16ed1d83c78808901e91577b6685359700bdb9e800b46fd401aa",
+      "alignment": {
+        "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+        "iterations": 30,
+        "mean_distance_history": [
+          0.02340362,
+          0.02336814,
+          0.02333696,
+          0.0233008,
+          0.02326261,
+          0.02323573,
+          0.02321578,
+          0.0232011,
+          0.02319169,
+          0.02318529,
+          0.02317995,
+          0.02317586,
+          0.02317227,
+          0.02317009,
+          0.02316783,
+          0.02316525,
+          0.02316088,
+          0.02315703,
+          0.02315292,
+          0.02314883,
+          0.02314541,
+          0.02314249,
+          0.02314004,
+          0.02313792,
+          0.02313619,
+          0.02313504,
+          0.02313405,
+          0.02313277,
+          0.02313238,
+          0.02313261
+        ],
+        "rotation_source_to_target": [
+          [
+            0.9996884128,
+            -0.0074559817,
+            -0.0238219592
+          ],
+          [
+            -0.0237598192,
+            0.0083147331,
+            -0.9996831179
+          ],
+          [
+            0.0076516923,
+            0.9999376348,
+            0.0081349896
+          ]
+        ],
+        "source_center": [
+          -0.0025137516795817327,
+          0.6952162118817863,
+          -2.6174876796569713e-05
+        ],
+        "source_extent": 1.9041666395874024,
+        "normalized_translation": [
+          -0.002201481191465371,
+          0.008646769925872254,
+          0.00628320173377619
+        ]
+      },
+      "baseline_angled": {
+        "silhouette_iou": 0.651284,
+        "boundary_f1_2px": 0.23198,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5340,
+            "projected_empty_fraction": 0.855431
+          }
+        ]
+      },
+      "candidate_angled": {
+        "silhouette_iou": 0.699843,
+        "boundary_f1_2px": 0.249879,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 5340,
+            "projected_empty_fraction": 0.967228
+          }
+        ]
+      },
+      "structure": {
+        "eligible_for_next_geometry_review": false,
+        "checks": {
+          "watertight": false,
+          "consistent_winding": true,
+          "single_connected_body": true,
+          "finger_opening_visible_and_preserved": true,
+          "top_silhouette_preserved": false
+        },
+        "connected_bodies": 1,
+        "top_silhouette_iou": 0.620313,
+        "largest_top_opening": {
+          "target_area_px": 14334,
+          "projected_empty_fraction": 0.997977
+        },
+        "side_opening": {
+          "status": "no_aperture_evidence"
+        }
+      },
+      "preview": "dataset/phase_runs/v1/stl1_pixal3d_v1/paired_obj_control/ring_012_comparison.png",
+      "passes_visual_gate": false
+    },
+    {
+      "object_id": "ring_020",
+      "candidate_mesh_sha256": "837a1a4dc76b81feb94468de9bc4699cdd5d096491b4b02add36f056596ebac9",
+      "alignment": {
+        "method": "24_axis_hypotheses_plus_trimmed_point_to_point_icp",
+        "iterations": 30,
+        "mean_distance_history": [
+          0.02053389,
+          0.02032475,
+          0.02014041,
+          0.01997797,
+          0.01984063,
+          0.01971838,
+          0.01961795,
+          0.01954057,
+          0.01947305,
+          0.01941581,
+          0.01936975,
+          0.01932949,
+          0.01929083,
+          0.01925109,
+          0.01920557,
+          0.0191593,
+          0.01911425,
+          0.01906488,
+          0.01900498,
+          0.0189429,
+          0.01889002,
+          0.01884167,
+          0.01880046,
+          0.01876504,
+          0.01873789,
+          0.01871384,
+          0.01869192,
+          0.01867521,
+          0.0186628,
+          0.01865288
+        ],
+        "rotation_source_to_target": [
+          [
+            0.999982046,
+            -0.0017897002,
+            0.0057187973
+          ],
+          [
+            0.0055926854,
+            -0.0639340184,
+            -0.9979384566
+          ],
+          [
+            0.0021516364,
+            0.9979525231,
+            -0.0639228613
+          ]
+        ],
+        "source_center": [
+          -8.175035588403601e-05,
+          0.622287147442708,
+          -0.005580914296763162
+        ],
+        "source_extent": 1.9010544189701188,
+        "normalized_translation": [
+          -0.001013685370002106,
+          -0.03372195426078023,
+          -0.002496154033386285
+        ]
+      },
+      "baseline_angled": {
+        "silhouette_iou": 0.683999,
+        "boundary_f1_2px": 0.176737,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4064,
+            "projected_empty_fraction": 0.908465
+          },
+          {
+            "target_area_px": 25,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 0.0
+          }
+        ]
+      },
+      "candidate_angled": {
+        "silhouette_iou": 0.595576,
+        "boundary_f1_2px": 0.161652,
+        "enclosed_openings_largest_first": [
+          {
+            "target_area_px": 4064,
+            "projected_empty_fraction": 0.87377
+          },
+          {
+            "target_area_px": 25,
+            "projected_empty_fraction": 0.0
+          },
+          {
+            "target_area_px": 20,
+            "projected_empty_fraction": 1.0
+          }
+        ]
+      },
+      "structure": {
+        "eligible_for_next_geometry_review": false,
+        "checks": {
+          "watertight": false,
+          "consistent_winding": true,
+          "single_connected_body": false,
+          "finger_opening_visible_and_preserved": false,
+          "top_silhouette_preserved": false
+        },
+        "connected_bodies": 5,
+        "top_silhouette_iou": 0.637638,
+        "largest_top_opening": {
+          "target_area_px": 13687,
+          "projected_empty_fraction": 0.788485
+        },
+        "side_opening": {
+          "status": "no_aperture_evidence"
+        }
+      },
+      "preview": "dataset/phase_runs/v1/stl1_pixal3d_v1/paired_obj_control/ring_020_comparison.png",
+      "passes_visual_gate": false
+    }
+  ],
+  "candidate_input_provenance": "external import; inspect provider run records before promotion"
+}
