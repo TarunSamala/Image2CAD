@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Ring01 CAD fit · Lalitha Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio.css', v='ring01-fit-1') }}">
+    <script type="importmap">
+      {"imports":{"three":"{{ url_for('static', filename='vendor/three/three.module.min.js') }}","three/addons/":"{{ url_for('static', filename='vendor/three/addons/') }}"}}
+    </script>
+  </head>
+  <body class="model-view parametric-page">
+    <main class="parametric-shell ring-fit"{% if fit %} aria-labelledby="ring-fit-heading"{% endif %}>
+      <nav class="workspace-mode-nav" aria-label="Studio workspace">
+        <a class="workspace-mode-tab" href="{{ url_for('index') }}">Back to Studio</a>
+        <a class="workspace-mode-tab" href="{{ url_for('parametric_solitaire') }}">Parametric modelling</a>
+        <span class="workspace-mode-tab active" aria-current="page">Ring01 fit</span>
+      </nav>
+      <header class="parametric-header">
+        <h1 id="ring-fit-heading">Ring01 CAD fit</h1>
+        {% if fit %}<p>Inspect the photo-fitted solitaire and compare the regenerated setting after a stone resize.</p>{% endif %}
+      </header>
+      {% if fit %}
+      <div class="ring-fit-layout">
+        <article class="model-stage-card">
+          <div class="model-toolbar ring-fit-toolbar">
+            <div class="ring-fit-variants" role="group" aria-label="Assembly variant">
+              <button class="button secondary" type="button" aria-pressed="true" data-fit-model="{{ url_for('ring01_fit_asset', asset='fitted.obj') }}">Fitted</button>
+              <button class="button secondary" type="button" aria-pressed="false" data-fit-model="{{ url_for('ring01_fit_asset', asset='resized.obj') }}">Stone +{{ fit.resize_percent }}%</button>
+            </div>
+            <div class="model-toolbar-actions" role="group" aria-label="Viewer angle">
+              <button class="button secondary" type="button" data-fit-view="face">Gem face</button>
+              <button class="button secondary" type="button" data-fit-view="profile">Profile</button>
+              <button class="button secondary" type="button" data-fit-view="angled">Reset view</button>
+            </div>
+          </div>
+          <div class="parametric-stage ring-fit-stage">
+            <canvas id="ring-fit-canvas" aria-label="Interactive Ring01 CAD assembly"></canvas>
+            <p id="ring-fit-status" role="status">Loading the fitted assembly…</p>
+          </div>
+          <fieldset class="ring-fit-parts" id="ring-fit-visibility" disabled>
+            <legend>Visible parts</legend>
+            {% for key, label in [('band', 'Band'), ('stone', 'Stone'), ('setting', 'Setting'), ('claws', 'Claws')] %}
+            <label><input type="checkbox" data-fit-part="{{ key }}" checked> {{ label }}</label>
+            {% endfor %}
+          </fieldset>
+        </article>
+        <aside class="ring-fit-sidebar">
+          <section class="model-reference-card ring-fit-reference" aria-labelledby="ring-fit-reference-heading">
+            <h2 id="ring-fit-reference-heading">Angled reference</h2>
+            <img src="{{ url_for('ring01_fit_asset', asset='reference.png') }}" alt="Angled reference of the four-claw Ring01 solitaire">
+          </section>
+          <section class="model-stat-card ring-fit-results" aria-labelledby="ring-fit-results-heading">
+            <h2 id="ring-fit-results-heading">Fit and resize checks</h2>
+            <dl>
+              <div><dt>Lower outer band IoU</dt><dd>{{ '%.3f'|format(fit.band_iou) }}</dd></div>
+              <div><dt>Whole ring IoU</dt><dd>{{ '%.3f'|format(fit.ring_iou) }}</dd></div>
+              <div><dt>Whole ring target</dt><dd>{{ '%.2f'|format(fit.target_iou) }}</dd></div>
+              <div><dt>Stone resize</dt><dd class="{{ 'ring-fit-passed' if fit.resize_verified else '' }}">{{ 'Passed' if fit.resize_verified else 'Requires review' }}</dd></div>
+            </dl>
+            <p>The angled photo also supplied camera cues, so these scores are diagnostic. {% if fit.resize_verified %}The resize regenerated the seat, cavity and four claws and preserved the band.{% endif %}</p>
+            <div class="ring-fit-downloads">
+              <a class="button secondary" href="{{ url_for('ring01_fit_asset', asset='ring01-fitted.step') }}">Fitted STEP</a>
+              <a class="button secondary" href="{{ url_for('ring01_fit_asset', asset='ring01-resized.step') }}">Resized STEP</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <section class="ring-fit-evidence" aria-labelledby="ring-fit-evidence-heading">
+        <h2 id="ring-fit-evidence-heading">Photo and CAD comparisons</h2>
+        <figure class="model-reference-card">
+          <figcaption>Lower band check at the estimated perspective pose</figcaption>
+          <a href="{{ url_for('ring01_fit_asset', asset='band-comparison.png') }}"><img src="{{ url_for('ring01_fit_asset', asset='band-comparison.png') }}" alt="Ring01 reference and two CAD silhouette overlays with the lower band check marked" loading="lazy"></a>
+        </figure>
+        <figure class="model-reference-card">
+          <figcaption>Fitted and resized CAD under the original fixed camera assumptions</figcaption>
+          <a href="{{ url_for('ring01_fit_asset', asset='fit-comparison.png') }}"><img src="{{ url_for('ring01_fit_asset', asset='fit-comparison.png') }}" alt="Front, side and angled comparison of the reference and both CAD assemblies" loading="lazy"></a>
+        </figure>
+      </section>
+      {% else %}
+      <p role="status">The Ring01 fit files are unavailable in this checkout.</p>
+      {% endif %}
+    </main>
+    {% if fit %}<script type="module" src="{{ url_for('static', filename='ring01-fit.js', v='1') }}"></script>{% endif %}
+  </body>
+</html>

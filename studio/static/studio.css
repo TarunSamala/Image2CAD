@@ -60,6 +60,41 @@ a.workspace-mode-tab { display: inline-flex; align-items: center; text-decoratio
 .parametric-shell { max-width: 1380px; margin-inline: auto; padding: clamp(16px, 4vw, 44px); }
 .parametric-header { margin: 26px 0 20px; }
 .parametric-header h1 { margin: 0 0 6px; font-size: clamp(24px, 3.2vw, 36px); }
+.ring-fit .workspace-mode-nav { flex-wrap: wrap; }
+.ring-fit .parametric-header p { margin: 7px 0 0; color: #b9afc5; }
+.ring-fit-layout { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(250px, 1fr); gap: 16px; align-items: start; }
+.ring-fit-sidebar { display: grid; gap: 14px; }
+.ring-fit-toolbar { flex-wrap: wrap; }
+.ring-fit-variants, .ring-fit-downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+.ring-fit-variants button { cursor: pointer; }
+.ring-fit-variants button[aria-pressed="true"] { border-color: #d9b464; color: #f6d78d; background: #30251d; }
+.ring-fit-stage { min-height: 300px; }
+#ring-fit-canvas { display: block; width: 100%; height: clamp(330px, 57vh, 640px); touch-action: none; cursor: grab; }
+#ring-fit-canvas:active { cursor: grabbing; }
+#ring-fit-status { position: absolute; inset: auto 16px 12px; margin: 0; color: #e4dcee; font-size: 13px; pointer-events: none; }
+.ring-fit-parts { display: flex; flex-wrap: wrap; gap: 9px 18px; margin: 0; padding: 7px 14px 14px; border: 0; }
+.ring-fit-parts legend { padding: 12px 0 0; color: #b9afc5; font-size: 12px; }
+.ring-fit-parts label { align-items: center; display: inline-flex; gap: 3px; color: #e7dfee; font-size: 13px; }
+.ring-fit-parts input { accent-color: #d9b464; }
+.ring-fit h2 { margin: 0 0 10px; font-size: 16px; }
+.ring-fit-reference img { width: 100%; max-height: 230px; border-radius: 7px; object-fit: contain; background: #f3f3f3; }
+.ring-fit-results dl { margin: 0; }
+.ring-fit-results dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #302637; font-size: 13px; }
+.ring-fit-results dd { margin: 0; color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
+.ring-fit-results .ring-fit-passed { color: #a5d9b7; }
+.ring-fit-results p { color: #b9afc5; font-size: 13px; line-height: 1.5; }
+.ring-fit-evidence { margin-top: 25px; }
+.ring-fit-evidence figure { margin: 0 0 12px; }
+.ring-fit-evidence figcaption { margin: 0 0 10px; color: #ddd3e4; font-size: 13px; }
+.ring-fit-evidence img { width: 100%; border-radius: 6px; }
+@media (max-width: 765px) {
+  .ring-fit-layout { grid-template-columns: 1fr; }
+  .ring-fit-sidebar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .ring-fit-sidebar { grid-template-columns: 1fr; }
+  .ring-fit .workspace-mode-tab { padding-inline: 9px; font-size: 12px; }
+}
 .model-input-row.parametric-input-row { margin: 0 0 14px; }
 .parametric-file-input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 #parametric-reference-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
