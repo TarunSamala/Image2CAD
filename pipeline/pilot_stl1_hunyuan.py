@@ -27,6 +27,11 @@ from pipeline.validate_phase3_2 import _basis_camera, _clean_render
 OUTPUT = Path("dataset/phase_runs/v1/stl1_hunyuan_pilot_v1")
 OBJECTS = ("ring_001", "ring_005", "ring_004")
 VIEWS = {"front": "front", "left": "lsv", "right": "rsv"}
+GENERATION_VIEWS = {
+    "three-view": tuple(VIEWS),
+    "front-only": ("front",),
+    "front-left": ("front", "left"),
+}
 MODEL_REVISION = "3a761b539b29fe4ff64714813aa9560fd66f5de0"
 SOURCE_REVISION = "f8db63096c8282cb27354314d896feba5ba6ff8a"
 MODEL_DIR = Path("models/hunyuan3d_2mv/3a761b5/hunyuan3d-dit-v2-mv-turbo")
@@ -131,7 +136,7 @@ def generate(object_ids: list[str], device: str, steps: int, resolution: int,
         trace["diffusion_latent_shape"] = list(output.prev_sample.shape)
 
     pipeline.conditioner.register_forward_hook(record_conditioner, with_kwargs=True)
-    input_keys = ("front",) if variant == "front-only" else tuple(VIEWS)
+    input_keys = GENERATION_VIEWS[variant]
     for object_id in object_ids:
         input_folder = OUTPUT / object_id / "input"
         folder = _variant_folder(object_id, variant)
