@@ -1,0 +1,136 @@
+{
+  "scope": "synthetic recovery from labelled image landmarks followed by a real image evidence audit",
+  "baseline_parameters_sha256": "7e94e32009ad487f2124296df2abd996b29cf7af3997dd15c258ca1ddb4a6fb7",
+  "source_views": [
+    "front",
+    "side"
+  ],
+  "label_noise_bound_px": 0.25,
+  "synthetic_held_out_camera": {
+    "tilt_deg": 34,
+    "roll_deg": 24,
+    "azimuth_deg": 28
+  },
+  "recovery": {
+    "rank": 7,
+    "parameters": 7,
+    "pixel_rmse": 0.15394828623819107,
+    "residual_evaluations": 6
+  },
+  "parameters": {
+    "stone_radius": {
+      "initial": 3.4119,
+      "target": 3.5019,
+      "recovered": 3.502372057126477,
+      "absolute_error": 0.00047205712647713227
+    },
+    "lower_gallery_z": {
+      "initial": 10.92,
+      "target": 10.97,
+      "recovered": 10.98336533695614,
+      "absolute_error": 0.013365336956139728
+    },
+    "gallery_gap": {
+      "initial": 1.56,
+      "target": 1.73,
+      "recovered": 1.7447464374189927,
+      "absolute_error": 0.01474643741899273
+    },
+    "prong_tip_inset": {
+      "initial": 0.36636,
+      "target": 0.20636000000000002,
+      "recovered": 0.2033779177643758,
+      "absolute_error": 0.0029820822356242116
+    },
+    "prong_tip_z": {
+      "initial": 14.507,
+      "target": 14.607,
+      "recovered": 14.613889502849538,
+      "absolute_error": 0.006889502849539042
+    },
+    "prong_c1_extra": {
+      "initial": 0.48745,
+      "target": 0.64745,
+      "recovered": 0.6089167383766348,
+      "absolute_error": 0.03853326162336512
+    },
+    "prong_c2_inset": {
+      "initial": -0.10943,
+      "target": 0.010569999999999996,
+      "recovered": 0.010024941200251275,
+      "absolute_error": 0.0005450587997487214
+    }
+  },
+  "synthetic_angled_iou": 0.9984276729559748,
+  "unchanged_truth_under_legacy_camera_iou": 0.23833804175566733,
+  "synthetic_gate": {
+    "min_iou": 0.9,
+    "max_parameter_error": 0.12,
+    "passed": true
+  },
+  "synthetic_front_landmarks_only": {
+    "rank": 2,
+    "parameters": 7,
+    "reason": "insufficient_independent_landmarks"
+  },
+  "real_ring01": {
+    "front_tip_proposals": 4,
+    "side_overlap_groups": 2,
+    "side_group_centers_upper_then_lower_px": {
+      "left_projection_group": [
+        [
+          114,
+          24
+        ],
+        [
+          127,
+          49
+        ]
+      ],
+      "right_projection_group": [
+        [
+          162,
+          24
+        ],
+        [
+          147,
+          50
+        ]
+      ]
+    },
+    "side_group_upper_separation_px": 48,
+    "side_group_lower_separation_px": 20,
+    "side_group_lower_to_upper_ratio": 0.4166666666666667,
+    "individual_side_stem_landmarks": false,
+    "separately_labelled_gallery_rails": false,
+    "metric_camera_calibration": false,
+    "decision": "blocked_for_landmark_fit",
+    "retained_angled_iou": 0.320287
+  },
+  "real_basket_taper_trial": {
+    "proposal": "narrow lower basket and move its attachment points together",
+    "source_width_ratio": 0.4166666666666667,
+    "changed_parameters": {
+      "shoulder_end_x": 1.2844358465515342,
+      "shoulder_end_y": 0.5286549978184668,
+      "lower_inner_inset": 2.4129250000000004,
+      "lower_outer_extra": -1.8729250000000002,
+      "strut_base_extra": -2.142925,
+      "prong_base_extra": -2.142925,
+      "prong_c1_extra": -1.550736666666667
+    },
+    "decision": "retain_existing_fit",
+    "structural_checks": {
+      "metal_valid_single_solid": false,
+      "named_parts_valid": true,
+      "separate_stone_without_overlap": true,
+      "cavity_open": false
+    },
+    "before_angled_iou": 0.320287,
+    "after_angled_iou": 0.299105,
+    "side_head_iou_before": 0.566672,
+    "side_head_iou_after": 0.53482,
+    "preview": "data/ring01_setting_landmarks_v1/tapered_basket_comparison.png"
+  },
+  "elapsed_seconds": 48.31
+}
