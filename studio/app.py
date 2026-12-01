@@ -27,6 +27,7 @@ def create_app(repo_root: str | Path | None = None) -> Flask:
     repository = DatasetRepository(repo_root)
     app.config["DATASET_REPOSITORY"] = repository
     generated_root = repository.phase_root / "studio_image_to_3d"
+    ring01_source = repository.repo_root / "dataset" / "Parametric Modeling" / "base.stl"
     depth_checkpoint = os.environ.get("IMAGE2CAD_DEPTH_ANYTHING_CHECKPOINT")
     depth_device = os.environ.get("IMAGE2CAD_DEPTH_DEVICE", "cuda")
     depth_infer = None
@@ -49,6 +50,17 @@ def create_app(repo_root: str | Path | None = None) -> Flask:
     @app.get("/")
     def index():
         return render_template("index.html")
+
+    @app.get("/parametric")
+    def parametric_solitaire():
+        parts_manifest = Path(app.static_folder) / "parametric" / "ring01" / "parts.json"
+        return render_template("parametric.html", ring01_available=parts_manifest.is_file() and ring01_source.is_file())
+
+    @app.get("/parametric/ring01.stl")
+    def parametric_ring01_source():
+        if not ring01_source.is_file():
+            raise AssetNotFoundError("The original Ring01 upload is unavailable")
+        return send_file(ring01_source, as_attachment=True, download_name="ring01-original.stl", conditional=True)
 
     @app.get("/api/health")
     def health():

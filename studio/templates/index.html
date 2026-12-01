@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
     <title>Lalitha Studio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='studio.css', v='model-inspector-17') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio.css', v='model-inspector-18') }}">
     <script type="importmap">
       {"imports":{"three":"{{ url_for('static', filename='vendor/three/three.module.min.js') }}","three/addons/":"{{ url_for('static', filename='vendor/three/addons/') }}"}}
     </script>
@@ -49,6 +49,7 @@
         <nav class="workspace-mode-nav" aria-label="Studio workspace">
           <button type="button" class="workspace-mode-tab active" data-workspace-tab="images" aria-selected="true">Image workspace</button>
           <button type="button" class="workspace-mode-tab" data-workspace-tab="models" aria-selected="false">3D Design Studio</button>
+          <a class="workspace-mode-tab" href="{{ url_for('parametric_solitaire') }}">Parametric modelling</a>
         </nav>
         <header class="topbar">
           <div>

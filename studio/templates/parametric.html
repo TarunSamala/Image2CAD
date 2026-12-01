@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Parametric modeling demo · Lalitha Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio.css', v='parametric-6') }}">
+    <script type="importmap">
+      {"imports":{"three":"{{ url_for('static', filename='vendor/three/three.module.min.js') }}","three/addons/":"{{ url_for('static', filename='vendor/three/addons/') }}"}}
+    </script>
+  </head>
+  <body class="model-view parametric-page">
+    <main class="parametric-shell">
+      <nav class="workspace-mode-nav" aria-label="Studio workspace">
+        <a class="workspace-mode-tab" href="{{ url_for('index') }}">Back to Studio</a>
+        <span class="workspace-mode-tab active" aria-current="page">Parametric modelling</span>
+      </nav>
+      <header class="parametric-header">
+        <h1>Parametric modeling demo</h1>
+      </header>
+      <div class="model-input-row parametric-input-row">
+        <label class="model-image-upload" for="parametric-reference-upload">
+          <span class="model-upload-icon" aria-hidden="true">+</span>
+          <span>
+            <strong>Reference image</strong>
+            <small id="parametric-reference-name">PNG, JPG or WebP</small>
+          </span>
+          <span class="button secondary" aria-hidden="true">Choose image</span>
+          <input id="parametric-reference-upload" class="parametric-file-input" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose reference image">
+        </label>
+        <div class="model-input-copy">
+          <button id="parametric-generate" class="button generate" type="button" disabled>Generate</button>
+        </div>
+      </div>
+      <p id="parametric-reference-status" role="status" hidden></p>
+      <div class="parametric-layout">
+        <article class="model-stage-card">
+          <div class="model-toolbar">
+            <strong id="parametric-title">3D viewer</strong>
+            <div class="model-toolbar-actions">
+              <button id="parametric-edit" class="button primary" type="button" aria-pressed="false" aria-controls="parametric-edit-actions" disabled>Edit</button>
+              <button id="parametric-reset" class="button secondary" type="button" disabled>Reset View</button>
+            </div>
+          </div>
+          <div class="parametric-stage">
+            <canvas id="parametric-canvas" aria-label="Interactive solitaire ring assembly"></canvas>
+            <div id="parametric-status" class="parametric-loading" hidden>
+              <strong id="parametric-status-message" role="status">Loading ring assembly…</strong>
+              <progress id="parametric-progress-bar" max="100" value="0" aria-label="Loading progress"></progress>
+            </div>
+          </div>
+        </article>
+        <aside id="parametric-sidebar" class="parametric-sidebar" hidden>
+          <section id="parametric-reference-card" class="model-reference-card" hidden>
+            <p class="eyebrow">REFERENCE IMAGE</p>
+            <img id="parametric-reference-image" alt="Selected jewellery reference" hidden>
+          </section>
+          <section id="parametric-controls" class="parametric-controls" hidden>
+            {% if ring01_available %}
+            <label for="parametric-model">Assembly</label>
+            <select id="parametric-model" data-original-url="{{ url_for('parametric_ring01_source') }}">
+              <option value="ring01">Ring01</option>
+              <option value="solitaire">Solitaire presets</option>
+            </select>
+            {% endif %}
+            <div id="parametric-diameter-controls"{% if ring01_available %} hidden{% endif %}>
+              <label for="parametric-diameter">Diamond diameter</label>
+              <select id="parametric-diameter">
+                <option value="52">5.2 mm</option>
+                <option value="58" selected>5.8 mm</option>
+                <option value="64">6.4 mm</option>
+              </select>
+            </div>
+            <section id="parametric-edit-actions" hidden>
+              <div class="parametric-size-controls">
+                {% for part in ['Ring', 'Diamond', 'Prongs'] %}
+                <div class="parametric-size-control">
+                  <label for="parametric-size-{{ part|lower }}">{{ part }} size</label>
+                  <output for="parametric-size-{{ part|lower }}">100%</output>
+                  <input id="parametric-size-{{ part|lower }}" data-part-size="{{ part|lower }}" type="range" min="75" max="125" value="100">
+                </div>
+                {% endfor %}
+              </div>
+              <p id="parametric-selection" role="status" hidden></p>
+              <button id="parametric-hide" type="button" class="button secondary" disabled>Hide selected</button>
+            </section>
+            <button id="parametric-export" class="button primary" type="button" disabled>Download assembly · GLB</button>
+            <a id="parametric-download" class="button secondary" href="{{ url_for('parametric_ring01_source') if ring01_available else url_for('static', filename='parametric/solitaire_58.step') }}" download>Download original {{ 'STL' if ring01_available else 'STEP' }}</a>
+            <p id="parametric-export-status" role="status" hidden></p>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="{{ url_for('static', filename='parametric-solitaire.js', v='6') }}"></script>
+  </body>
+</html>

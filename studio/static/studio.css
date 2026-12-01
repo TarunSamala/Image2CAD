@@ -55,6 +55,44 @@ select:focus { border-color: var(--accent-2); }
 .workspace-mode-tab { min-height: 42px; padding: 9px 18px; border: 1px solid transparent; border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; font-size: 14px; font-weight: 750; }
 .workspace-mode-tab:hover { color: var(--text); border-color: #4b4b4b; }
 .workspace-mode-tab.active { color: #080808; border-color: #f1f1f1; background: #f1f1f1; }
+a.workspace-mode-tab { display: inline-flex; align-items: center; text-decoration: none; }
+.parametric-page [hidden] { display: none; }
+.parametric-shell { max-width: 1380px; margin-inline: auto; padding: clamp(16px, 4vw, 44px); }
+.parametric-header { margin: 26px 0 20px; }
+.parametric-header h1 { margin: 0 0 6px; font-size: clamp(24px, 3.2vw, 36px); }
+.model-input-row.parametric-input-row { margin: 0 0 14px; }
+.parametric-file-input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+#parametric-reference-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.parametric-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 290px); gap: 16px; align-items: start; }
+.parametric-layout:has(> .parametric-sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.parametric-sidebar { display: grid; gap: 14px; min-width: 0; }
+#parametric-reference-card { padding: 14px; }
+#parametric-reference-image { width: 100%; height: 188px; object-fit: contain; border-radius: 7px; background: #f5f5f5; }
+.parametric-stage { position: relative; background: radial-gradient(ellipse at center, #282235, #0f0c14 78%); }
+#parametric-canvas { display: block; width: 100%; height: clamp(365px, 62vh, 675px); touch-action: none; }
+.parametric-loading:not([hidden]) { display: grid; place-content: center; gap: 14px; position: absolute; inset: 0; background: #130e1ded; color: #eee6f4; text-align: center; }
+#parametric-progress-bar { justify-self: center; width: 180px; height: 7px; accent-color: #c6a4e8; }
+.parametric-page .button:disabled { opacity: .5; transform: none; cursor: default; }
+#parametric-reference-status { margin: 0 0 12px; color: #d4c6df; font-size: 13px; }
+.parametric-controls { display: grid; gap: 14px; padding: 18px; background: #160f21; border: 1px solid #3e2c4a; border-radius: 12px; }
+.parametric-controls select { margin: 0; }
+#parametric-diameter-controls:not([hidden]) { display: grid; gap: 10px; }
+.parametric-size-controls { display: grid; gap: 11px; margin: 0 0 14px; }
+.parametric-size-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; font-size: 13px; }
+.parametric-size-control input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #c6a4e8; }
+.parametric-size-control output { color: #d4c6df; font-variant-numeric: tabular-nums; }
+#parametric-selection, #parametric-export-status { margin: 0 0 9px; line-height: 1.45; color: #d4c6df; font-size: 14px; }
+#parametric-canvas.editing { cursor: grab; }
+#parametric-canvas.dragging { cursor: grabbing; }
+@media (max-width: 680px) {
+  .parametric-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .parametric-input-row { flex-wrap: wrap; }
+  .parametric-input-row .model-image-upload { flex-basis: 100%; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .parametric-input-row .model-image-upload .button { grid-column: auto; }
+  .parametric-input-row .model-input-copy { padding: 0; border: 0; margin-left: auto; }
+}
 .model-inspector { display: none; }
 body.model-view .sidebar { display: none; }
 body.model-view .main-content { margin-left: 0; }
